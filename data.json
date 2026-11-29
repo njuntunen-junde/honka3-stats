@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T22:10:38Z",
+  "generated_at": "2026-11-29T21:20:52Z",
   "team_title": "Honka 3",
   "season": "2026-2027",
   "season_totals": {
-    "Juntunen Niko 7": {
-      "games": 11,
-      "points": 7
+    "Juntunen Niko 8": {
+      "games": 16,
+      "points": 9
     },
     "Nevasalo Miikka": {
       "games": 0,
@@ -15,12 +15,12 @@
       "games": 0,
       "points": 0
     },
-    "Vanjoki Viljami 7": {
+    "Vanjoki Viljami 8": {
       "games": 54,
       "points": 5
     },
-    "Kasko Tapio 8": {
-      "games": 28,
+    "Kasko Tapio 9": {
+      "games": 34,
       "points": 6
     },
     "Svärd Toni": {
@@ -35,7 +35,7 @@
       "games": 0,
       "points": 0
     },
-    "Sirola Ilkka 7": {
+    "Sirola Ilkka 8": {
       "games": 45,
       "points": 11
     },
@@ -47,16 +47,16 @@
       "games": 45,
       "points": 5
     },
-    "Väänänen Jukka-Pekka 6": {
-      "games": 117,
-      "points": 6
+    "Väänänen Jukka-Pekka 7": {
+      "games": 133,
+      "points": 7
     },
     "Blomster Jesper 3": {
       "games": 58,
       "points": 10
     },
-    "Vanjoki Anselmi 4": {
-      "games": 46,
+    "Vanjoki Anselmi 5": {
+      "games": 67,
       "points": 2
     },
     "Herold Roy": {
@@ -75,17 +75,17 @@
       "games": 0,
       "points": 0
     },
-    "Kasko Antti 7": {
-      "games": 84,
+    "Kasko Antti 8": {
+      "games": 110,
       "points": 8
     },
     "Martinez Solis Ocler": {
       "games": 0,
       "points": 0
     },
-    "Pitkänen Lauri 8": {
-      "games": 37,
-      "points": 12
+    "Pitkänen Lauri 9": {
+      "games": 39,
+      "points": 13
     },
     "Wilson Jamar 1": {
       "games": 26,
@@ -93,6 +93,18 @@
     }
   },
   "played": [
+    {
+      "weekday": "su",
+      "date": "29.11.",
+      "time": "20:40",
+      "competition": "Miesten III divisioona Eteläinen alue",
+      "venue": "Honkahalli Pihlajalinna, Espoo",
+      "teamA": "Honka 3",
+      "scoreA": 76,
+      "scoreB": 70,
+      "teamB": "HypoII",
+      "attendance": 3
+    },
     {
       "weekday": "su",
       "date": "15.11.",
@@ -204,15 +216,6 @@
     },
     {
       "weekday": "su",
-      "date": "29.11.",
-      "time": "20:40",
-      "venue": "Honkahalli Pihlajalinna, Espoo",
-      "teamA": "Honka 3",
-      "teamB": "HypoII",
-      "notes": []
-    },
-    {
-      "weekday": "su",
       "date": "13.12.",
       "time": "20:40",
       "venue": "Honkahalli Pihlajalinna, Espoo",
@@ -222,6 +225,7 @@
     }
   ],
   "match_ids": [
+    "1005115",
     "1005109",
     "1005102",
     "1005095",
@@ -232,272 +236,377 @@
     "1005072"
   ],
   "boxscores": {
-    "1005109": {
+    "1005115": {
       "Juntunen Niko": {
-        "pts": 0,
-        "fouls": 1
+        "pts": 5,
+        "fouls": 2,
+        "starting": true
       },
       "Vanjoki Viljami": {
         "pts": 0,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
+      },
+      "Kasko Tapio": {
+        "pts": 6,
+        "fouls": 0,
+        "starting": true
+      },
+      "Sirola Ilkka": {
+        "pts": 0,
+        "fouls": 0,
+        "starting": false
+      },
+      "Väänänen Jukka-Pekka": {
+        "pts": 16,
+        "fouls": 1,
+        "starting": true
+      },
+      "Vanjoki Anselmi": {
+        "pts": 21,
+        "fouls": 0,
+        "starting": true
+      },
+      "Kasko Antti": {
+        "pts": 26,
+        "fouls": 0,
+        "starting": true
+      },
+      "Pitkänen Lauri Tapani": {
+        "pts": 2,
+        "fouls": 1,
+        "starting": false
+      }
+    },
+    "1005109": {
+      "Juntunen Niko": {
+        "pts": 0,
+        "fouls": 1,
+        "starting": false
+      },
+      "Vanjoki Viljami": {
+        "pts": 0,
+        "fouls": 0,
+        "starting": false
       },
       "Kasko Tapio": {
         "pts": 5,
-        "fouls": 0
+        "fouls": 0,
+        "starting": true
       },
       "Väänänen Jukka-Pekka": {
         "pts": 28,
-        "fouls": 1
+        "fouls": 1,
+        "starting": true
       },
       "Vanjoki Anselmi": {
         "pts": 17,
-        "fouls": 1
+        "fouls": 1,
+        "starting": true
       },
       "Kasko Antti": {
         "pts": 23,
-        "fouls": 3
+        "fouls": 3,
+        "starting": true
       },
       "Pitkänen Lauri Tapani": {
         "pts": 6,
-        "fouls": 2
+        "fouls": 2,
+        "starting": true
       }
     },
     "1005102": {
       "Vanjoki Viljami": {
         "pts": 0,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Kasko Tapio": {
         "pts": 0,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Sirola Ilkka": {
         "pts": 0,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Vanjoki Anselmi": {
         "pts": 0,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Kasko Antti": {
         "pts": 0,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Pitkänen Lauri Tapani": {
         "pts": 0,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       }
     },
     "1005095": {
       "Juntunen Niko": {
         "pts": 0,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Vanjoki Viljami": {
         "pts": 15,
-        "fouls": 1
+        "fouls": 1,
+        "starting": true
       },
       "Kasko Tapio": {
         "pts": 6,
-        "fouls": 1
+        "fouls": 1,
+        "starting": false
       },
       "Sirola Ilkka": {
         "pts": 6,
-        "fouls": 3
+        "fouls": 3,
+        "starting": true
       },
       "Wilson Jamar": {
         "pts": 26,
-        "fouls": 1
+        "fouls": 1,
+        "starting": true
       },
       "Vanjoki Anselmi": {
         "pts": 8,
-        "fouls": 1
+        "fouls": 1,
+        "starting": true
       },
       "Kasko Antti": {
         "pts": 6,
-        "fouls": 1
+        "fouls": 1,
+        "starting": true
       },
       "Pitkänen Lauri Tapani": {
         "pts": 0,
-        "fouls": 1
+        "fouls": 1,
+        "starting": false
       }
     },
     "1005088": {
       "Juntunen Niko": {
         "pts": 0,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Vanjoki Viljami": {
         "pts": 7,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Kasko Tapio": {
         "pts": 0,
-        "fouls": 1
+        "fouls": 1,
+        "starting": false
       },
       "Sirola Ilkka": {
         "pts": 11,
-        "fouls": 1
+        "fouls": 1,
+        "starting": true
       },
       "Suotamo Joonas": {
         "pts": 5,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Väänänen Jukka-Pekka": {
         "pts": 9,
-        "fouls": 1
+        "fouls": 1,
+        "starting": true
       },
       "Blomster Jesper": {
         "pts": 16,
-        "fouls": 4
+        "fouls": 4,
+        "starting": true
       },
       "Vanjoki Anselmi": {
         "pts": 21,
-        "fouls": 0
+        "fouls": 0,
+        "starting": true
       },
       "Kasko Antti": {
         "pts": 15,
-        "fouls": 3
+        "fouls": 3,
+        "starting": true
       },
       "Pitkänen Lauri Tapani": {
         "pts": 2,
-        "fouls": 3
+        "fouls": 3,
+        "starting": false
       }
     },
     "1005121": {
       "Juntunen Niko": {
         "pts": 11,
-        "fouls": 3
+        "fouls": 3,
+        "starting": false
       },
       "Kasko Tapio": {
         "pts": 2,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Sirola Ilkka": {
         "pts": 9,
-        "fouls": 4
+        "fouls": 4,
+        "starting": true
       },
       "Suotamo Joonas": {
         "pts": 9,
-        "fouls": 0
+        "fouls": 0,
+        "starting": true
       },
       "Väänänen Jukka-Pekka": {
         "pts": 21,
-        "fouls": 0
+        "fouls": 0,
+        "starting": true
       },
       "Blomster Jesper": {
         "pts": 32,
-        "fouls": 3
+        "fouls": 3,
+        "starting": true
       },
       "Kasko Antti": {
         "pts": 8,
-        "fouls": 0
+        "fouls": 0,
+        "starting": true
       },
       "Pitkänen Lauri Tapani": {
         "pts": 6,
-        "fouls": 2
+        "fouls": 2,
+        "starting": false
       }
     },
     "1005081": {
       "Juntunen Niko": {
         "pts": 0,
-        "fouls": 2
+        "fouls": 2,
+        "starting": false
       },
       "Vanjoki Viljami": {
         "pts": 13,
-        "fouls": 1
+        "fouls": 1,
+        "starting": true
       },
       "Kasko Tapio": {
         "pts": 14,
-        "fouls": 2
+        "fouls": 2,
+        "starting": true
       },
       "Sirola Ilkka": {
         "pts": 4,
-        "fouls": 1
+        "fouls": 1,
+        "starting": false
       },
       "Suotamo Joonas": {
         "pts": 15,
-        "fouls": 1
+        "fouls": 1,
+        "starting": true
       },
       "Väänänen Jukka-Pekka": {
         "pts": 20,
-        "fouls": 0
+        "fouls": 0,
+        "starting": true
       },
       "Pitkänen Lauri Tapani": {
         "pts": 8,
-        "fouls": 3
+        "fouls": 3,
+        "starting": true
       }
     },
     "1005078": {
       "Juntunen Niko": {
         "pts": 0,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Vanjoki Viljami": {
         "pts": 8,
-        "fouls": 0
+        "fouls": 0,
+        "starting": true
       },
       "Kasko Tapio": {
         "pts": 0,
-        "fouls": 2
+        "fouls": 2,
+        "starting": true
       },
       "Sirola Ilkka": {
         "pts": 15,
-        "fouls": 2
+        "fouls": 2,
+        "starting": true
       },
       "Suotamo Joonas": {
         "pts": 14,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Väänänen Jukka-Pekka": {
         "pts": 15,
-        "fouls": 2
+        "fouls": 2,
+        "starting": true
       },
       "Kasko Antti": {
         "pts": 20,
-        "fouls": 1
+        "fouls": 1,
+        "starting": true
       },
       "Pitkänen Lauri Tapani": {
         "pts": 9,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       }
     },
     "1005072": {
       "Juntunen Niko": {
         "pts": 0,
-        "fouls": 1
+        "fouls": 1,
+        "starting": false
       },
       "Vanjoki Viljami": {
         "pts": 11,
-        "fouls": 3
+        "fouls": 3,
+        "starting": true
       },
       "Kasko Tapio": {
         "pts": 1,
-        "fouls": 0
+        "fouls": 0,
+        "starting": true
       },
       "Sirola Ilkka": {
         "pts": 0,
-        "fouls": 0
+        "fouls": 0,
+        "starting": false
       },
       "Suotamo Joonas": {
         "pts": 2,
-        "fouls": 4
+        "fouls": 4,
+        "starting": false
       },
       "Väänänen Jukka-Pekka": {
         "pts": 24,
-        "fouls": 2
+        "fouls": 2,
+        "starting": true
       },
       "Blomster Jesper": {
         "pts": 10,
-        "fouls": 3
+        "fouls": 3,
+        "starting": true
       },
       "Kasko Antti": {
         "pts": 12,
-        "fouls": 0
+        "fouls": 0,
+        "starting": true
       },
       "Pitkänen Lauri Tapani": {
         "pts": 6,
-        "fouls": 1
+        "fouls": 1,
+        "starting": false
       }
     }
   }
