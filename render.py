@@ -58,6 +58,7 @@ def build():
     derived_fouls = {}
     derived_foul_games = {}
     derived_starts = {}
+    derived_game_high = {}
     known_names = set(season_totals.keys())
 
     game_blocks = []
@@ -93,6 +94,11 @@ def build():
                 derived_foul_games[name] = derived_foul_games.get(name, 0) + 1
             if rdata.get("starting"):
                 derived_starts[name] = derived_starts.get(name, 0) + 1
+            pts_this_game = rdata.get("pts")
+            if pts_this_game is not None:
+                prev = derived_game_high.get(name)
+                if prev is None or pts_this_game > prev:
+                    derived_game_high[name] = pts_this_game
 
         top3 = sorted(
             [(canon_name(n, known_names), r.get("pts") or 0) for n, r in roster.items()],
@@ -150,9 +156,11 @@ def build():
             fpg = (fouls_total / fgp) if fgp else None
         starts = derived_starts.get(name, 0)
         starts_pct = (starts / dgp * 100) if dgp else None
+        game_high = derived_game_high.get(name)
         rows.append({
             "name": name, "gp": gp, "pts": pts, "ppg": ppg, "wp": wp,
             "fouls": fouls_total, "fpg": fpg, "starts": starts, "starts_pct": starts_pct,
+            "game_high": game_high,
         })
 
     rows.sort(key=lambda r: -r["ppg"])
@@ -178,10 +186,13 @@ def build():
             if r["starts_pct"] is not None else
             '<span class="wp-val" style="opacity:.4">–</span>'
         )
-        player_rows_html.append(f'''        <tr data-name="{esc(r["name"])}" data-gp="{r["gp"]}" data-pts="{r["pts"]}" data-ppg="{r["ppg"]:.1f}" data-fouls="{fouls_sort}" data-fpg="{fpg_sort:.1f}" data-starts="{starts_pct_sort:.1f}" data-wp="{r["wp"] if r["wp"] is not None else -1:.1f}">
+        game_high_cell = str(r["game_high"]) if r["game_high"] is not None else "–"
+        game_high_sort = r["game_high"] if r["game_high"] is not None else -1
+        player_rows_html.append(f'''        <tr data-name="{esc(r["name"])}" data-gp="{r["gp"]}" data-pts="{r["pts"]}" data-ppg="{r["ppg"]:.1f}" data-high="{game_high_sort}" data-fouls="{fouls_sort}" data-fpg="{fpg_sort:.1f}" data-starts="{starts_pct_sort:.1f}" data-wp="{r["wp"] if r["wp"] is not None else -1:.1f}">
           <td class="rank-cell"></td>
           <td class="player-name">{esc(r["name"])}</td>
           <td class="num-cell">{r["gp"]}</td><td class="num-cell">{r["pts"]}</td><td class="num-cell ppg-cell">{r["ppg"]:.1f}</td>
+          <td class="num-cell">{game_high_cell}</td>
           <td class="num-cell">{fouls_cell}</td><td class="num-cell">{fpg_cell}</td>
           <td class="num-cell">{starts_html}</td>
           <td class="num-cell">{wp_html}</td>
@@ -398,6 +409,7 @@ TEMPLATE = """<!DOCTYPE html>
           <th class="sortable num-cell" data-key="gp" data-type="num">Ott.<span class="arrow">▲▼</span></th>
           <th class="sortable num-cell" data-key="pts" data-type="num">Pist.<span class="arrow">▲▼</span></th>
           <th class="sortable num-cell active" data-key="ppg" data-type="num" data-dir="desc">Piste-ka<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="high" data-type="num">Game-high<span class="arrow">▲▼</span></th>
           <th class="sortable num-cell" data-key="fouls" data-type="num">Virheet<span class="arrow">▲▼</span></th>
           <th class="sortable num-cell" data-key="fpg" data-type="num">Virhe-ka<span class="arrow">▲▼</span></th>
           <th class="sortable num-cell" data-key="starts" data-type="num">Aloitusviisikko-%<span class="arrow">▲▼</span></th>
