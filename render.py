@@ -57,6 +57,7 @@ def build():
     derived_wins = {}
     derived_fouls = {}
     derived_foul_games = {}
+    derived_starts = {}
     known_names = set(season_totals.keys())
 
     game_blocks = []
@@ -90,6 +91,8 @@ def build():
             if fouls is not None:
                 derived_fouls[name] = derived_fouls.get(name, 0) + fouls
                 derived_foul_games[name] = derived_foul_games.get(name, 0) + 1
+            if rdata.get("starting"):
+                derived_starts[name] = derived_starts.get(name, 0) + 1
 
         top3 = sorted(
             [(canon_name(n, known_names), r.get("pts") or 0) for n, r in roster.items()],
@@ -140,9 +143,10 @@ def build():
         fgp = derived_foul_games.get(name)
         fouls_total = derived_fouls.get(name)
         fpg = (fouls_total / fgp) if fgp else None
+        starts = derived_starts.get(name, 0)
         rows.append({
             "name": name, "gp": gp, "pts": pts, "ppg": ppg, "wp": wp,
-            "fouls": fouls_total, "fpg": fpg,
+            "fouls": fouls_total, "fpg": fpg, "starts": starts,
         })
 
     rows.sort(key=lambda r: -r["ppg"])
@@ -160,11 +164,12 @@ def build():
         fpg_cell = f'{r["fpg"]:.1f}' if r["fpg"] is not None else "–"
         fouls_sort = r["fouls"] if r["fouls"] is not None else -1
         fpg_sort = r["fpg"] if r["fpg"] is not None else -1
-        player_rows_html.append(f'''        <tr data-name="{esc(r["name"])}" data-gp="{r["gp"]}" data-pts="{r["pts"]}" data-ppg="{r["ppg"]:.1f}" data-fouls="{fouls_sort}" data-fpg="{fpg_sort:.1f}" data-wp="{r["wp"] if r["wp"] is not None else -1:.1f}">
+        player_rows_html.append(f'''        <tr data-name="{esc(r["name"])}" data-gp="{r["gp"]}" data-pts="{r["pts"]}" data-ppg="{r["ppg"]:.1f}" data-fouls="{fouls_sort}" data-fpg="{fpg_sort:.1f}" data-starts="{r["starts"]}" data-wp="{r["wp"] if r["wp"] is not None else -1:.1f}">
           <td class="rank-cell"></td>
           <td class="player-name">{esc(r["name"])}</td>
           <td class="num-cell">{r["gp"]}</td><td class="num-cell">{r["pts"]}</td><td class="num-cell ppg-cell">{r["ppg"]:.1f}</td>
           <td class="num-cell">{fouls_cell}</td><td class="num-cell">{fpg_cell}</td>
+          <td class="num-cell">{r["starts"]}</td>
           <td class="num-cell">{wp_html}</td>
         </tr>''')
 
@@ -381,6 +386,7 @@ TEMPLATE = """<!DOCTYPE html>
           <th class="sortable num-cell active" data-key="ppg" data-type="num" data-dir="desc">Piste-ka<span class="arrow">▲▼</span></th>
           <th class="sortable num-cell" data-key="fouls" data-type="num">Virheet<span class="arrow">▲▼</span></th>
           <th class="sortable num-cell" data-key="fpg" data-type="num">Virhe-ka<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="starts" data-type="num">Aloitusviisikko<span class="arrow">▲▼</span></th>
           <th class="sortable num-cell" data-key="wp" data-type="num">Voitto-%<span class="arrow">▲▼</span></th>
         </tr>
       </thead>

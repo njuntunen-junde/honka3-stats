@@ -170,34 +170,48 @@ def parse_players_page(lines):
     return out
 
 
-def parse_lineups(text, honka_title):
-    """Returns {name: {pts, fouls}} for Honka's roster in this game, or None
-    if the page has no Kokoonpanot content at all (needs an /events fallback)."""
-    lines = norm_lines(text)
-    if "Kokoonpanot" not in lines:
-        return None
-    start = lines.index("Kokoonpanot")
-    try:
-        h = lines.index(honka_title, start)
-    except ValueError:
-        return None
-    # skip the 4 column-header lines: # / Nimi / P / V
-    idx = h + 1
-    skipped = 0
-    while idx < len(lines) and skipped < 4 and lines[idx] in ("#", "Nimi", "P", "V"):
-        idx += 1
-        skipped += 1
-    roster = {}
-    while idx < len(lines):
-        if lines[idx] == "Aloitusviisikko alleviivattu":
-            break
-        parsed = split_name_row(lines[idx], two_nums_required=True)
-        if not parsed:
-            break
-        _, name, nums = parsed
-        roster[name] = {"pts": nums[0], "fouls": nums[1]}
-        idx += 1
-    return roster if roster else None
+LINEUPS_DOM_JS = """(teamTitle) => {
+    const lists = document.querySelectorAll('.playerlist');
+    for (const list of lists) {
+        const teamName = (list.querySelector('.teamname') || {}).textContent;
+        if (!teamName || teamName.trim() !== teamTitle) continue;
+        const rows = list.querySelectorAll('.activeplayers tbody tr');
+        const out = [];
+        for (const r of rows) {
+            const cells = Array.from(r.children);
+            if (cells.length < 4) continue;
+            const jerseyCell = cells[0];
+            const nameCell = cells[1];
+            const ptsCell = cells[2];
+            const foulsCell = cells[3];
+            let name = nameCell.textContent.trim();
+            name = name.replace(/\\s*\\|\\s*C\\s*$/, '');
+            const pts = parseInt(ptsCell.textContent.trim(), 10);
+            const fouls = parseInt(foulsCell.textContent.trim(), 10);
+            out.push({
+                name: name,
+                pts: isNaN(pts) ? null : pts,
+                fouls: isNaN(fouls) ? null : fouls,
+                starting: !!jerseyCell.querySelector('.starting'),
+            });
+        }
+        return out;
+    }
+    return null;
+}"""
+
+
+def goto_lineups_dom(page, mid, honka_title):
+    """Loads a match's /lineups page and reads Honka's roster straight from
+    the DOM (not plain text), because starting-five status is shown only via
+    a CSS class (`.starting`) on the jersey-number span — invisible to
+    inner_text(). Returns a list of {name, pts, fouls, starting} dicts for
+    Honka's table, or None if the lineups boxscore isn't on the page at all
+    (needs an /events fallback)."""
+    page.goto(f"{BASE}/match/{mid}/lineups", wait_until="networkidle", timeout=45000)
+    page.wait_for_timeout(800)
+    rows = page.evaluate(LINEUPS_DOM_JS, honka_title)
+    return rows if rows else None
 
 
 def parse_events_fallback(text, known_honka_names):
@@ -219,7 +233,7 @@ def parse_events_fallback(text, known_honka_names):
         participants.add(match)
         if i + 1 < len(lines) and re.fullmatch(r"\d+pt", lines[i + 1]):
             pts[match] = pts.get(match, 0) + int(lines[i + 1][:-2])
-    roster = {name: {"pts": pts.get(name, 0), "fouls": None} for name in participants}
+    roster = {name: {"pts": pts.get(name, 0), "fouls": None, "starting": None} for name in participants}
     return roster if roster else None
 
 
@@ -275,12 +289,20 @@ def main():
         boxscores = {}
         for mid in match_ids:
             try:
-                text = goto_text(page, f"{BASE}/match/{mid}/lineups", settle=800)
-                roster = parse_lineups(text, TEAM_TITLE)
-                if roster is None:
+                rows = goto_lineups_dom(page, mid, TEAM_TITLE)
+                if rows is None:
                     print(f"  {mid}: lineups empty, falling back to /events", file=sys.stderr)
                     ev_text = goto_text(page, f"{BASE}/match/{mid}/events", settle=800)
                     roster = parse_events_fallback(ev_text, known_names)
+                else:
+                    roster = {
+                        r["name"]: {
+                            "pts": r["pts"],
+                            "fouls": r["fouls"],
+                            "starting": r["starting"],
+                        }
+                        for r in rows
+                    }
                 boxscores[mid] = roster or {}
             except Exception as e:
                 print(f"  {mid}: FAILED ({e}) — keeping empty boxscore", file=sys.stderr)
