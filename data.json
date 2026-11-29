@@ -1,95 +1,117 @@
 {
-  "generated_at": "2026-11-29T21:20:52Z",
+  "generated_at": "2026-11-29T21:25:33Z",
   "team_title": "Honka 3",
   "season": "2026-2027",
   "season_totals": {
-    "Juntunen Niko 8": {
-      "games": 16,
-      "points": 9
+    "Juntunen Niko": {
+      "games": 8,
+      "points": 16,
+      "fouls": 9
     },
     "Nevasalo Miikka": {
       "games": 0,
-      "points": 0
+      "points": 0,
+      "fouls": null
     },
     "Vanjoki Veikko": {
       "games": 0,
-      "points": 0
+      "points": 0,
+      "fouls": null
     },
-    "Vanjoki Viljami 8": {
-      "games": 54,
-      "points": 5
+    "Vanjoki Viljami": {
+      "games": 8,
+      "points": 54,
+      "fouls": 5
     },
-    "Kasko Tapio 9": {
-      "games": 34,
-      "points": 6
+    "Kasko Tapio": {
+      "games": 9,
+      "points": 34,
+      "fouls": 6
     },
     "Svärd Toni": {
       "games": 0,
-      "points": 0
+      "points": 0,
+      "fouls": null
     },
     "Rosvall Matti": {
       "games": 0,
-      "points": 0
+      "points": 0,
+      "fouls": null
     },
     "Saarela Lauri": {
       "games": 0,
-      "points": 0
+      "points": 0,
+      "fouls": null
     },
-    "Sirola Ilkka 8": {
-      "games": 45,
-      "points": 11
+    "Sirola Ilkka": {
+      "games": 8,
+      "points": 45,
+      "fouls": 11
     },
     "Viljakainen Petteri": {
       "games": 0,
-      "points": 0
+      "points": 0,
+      "fouls": null
     },
-    "Suotamo Joonas 5": {
-      "games": 45,
-      "points": 5
+    "Suotamo Joonas": {
+      "games": 5,
+      "points": 45,
+      "fouls": 5
     },
-    "Väänänen Jukka-Pekka 7": {
-      "games": 133,
-      "points": 7
+    "Väänänen Jukka-Pekka": {
+      "games": 7,
+      "points": 133,
+      "fouls": 7
     },
-    "Blomster Jesper 3": {
-      "games": 58,
-      "points": 10
+    "Blomster Jesper": {
+      "games": 3,
+      "points": 58,
+      "fouls": 10
     },
-    "Vanjoki Anselmi 5": {
-      "games": 67,
-      "points": 2
+    "Vanjoki Anselmi": {
+      "games": 5,
+      "points": 67,
+      "fouls": 2
     },
     "Herold Roy": {
       "games": 0,
-      "points": 0
+      "points": 0,
+      "fouls": null
     },
     "Vanjoki Jussi": {
       "games": 0,
-      "points": 0
+      "points": 0,
+      "fouls": null
     },
     "Lassila Pertti": {
       "games": 0,
-      "points": 0
+      "points": 0,
+      "fouls": null
     },
     "Laitinen Tero": {
       "games": 0,
-      "points": 0
+      "points": 0,
+      "fouls": null
     },
-    "Kasko Antti 8": {
-      "games": 110,
-      "points": 8
+    "Kasko Antti": {
+      "games": 8,
+      "points": 110,
+      "fouls": 8
     },
     "Martinez Solis Ocler": {
       "games": 0,
-      "points": 0
+      "points": 0,
+      "fouls": null
     },
-    "Pitkänen Lauri 9": {
-      "games": 39,
-      "points": 13
+    "Pitkänen Lauri": {
+      "games": 9,
+      "points": 39,
+      "fouls": 13
     },
-    "Wilson Jamar 1": {
-      "games": 26,
-      "points": 1
+    "Wilson Jamar": {
+      "games": 1,
+      "points": 26,
+      "fouls": 1
     }
   },
   "played": [
