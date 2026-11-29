@@ -128,8 +128,9 @@ def build():
       <div class="scorers">{scorers_html}</div>
     </div>''')
 
-    # player table: prefer official season totals (games/points) from /players,
-    # fall back to derived numbers where a player is missing from that page
+    # player table: prefer official season totals (games/points/fouls) from
+    # /players, fall back to per-game derived numbers where a player is
+    # missing a stat on that page
     rows = []
     for name, totals in season_totals.items():
         gp = totals["games"]
@@ -140,9 +141,13 @@ def build():
         dgp = derived_games.get(name)
         dw = derived_wins.get(name, 0)
         wp = (dw / dgp * 100) if dgp else None
-        fgp = derived_foul_games.get(name)
-        fouls_total = derived_fouls.get(name)
-        fpg = (fouls_total / fgp) if fgp else None
+        fouls_total = totals.get("fouls")
+        if fouls_total is not None:
+            fpg = fouls_total / gp
+        else:
+            fgp = derived_foul_games.get(name)
+            fouls_total = derived_fouls.get(name)
+            fpg = (fouls_total / fgp) if fgp else None
         starts = derived_starts.get(name, 0)
         rows.append({
             "name": name, "gp": gp, "pts": pts, "ppg": ppg, "wp": wp,

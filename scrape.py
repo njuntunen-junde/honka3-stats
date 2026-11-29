@@ -125,48 +125,52 @@ def parse_fixture(lines):
     return games
 
 
-def split_name_row(line, two_nums_required=False):
-    """'<jersey?> <name words...> [| C] <num> [<num>]' -> (jersey, name, nums[])"""
-    tokens = line.replace("|", " | ").split()
-    # drop a trailing/embedded captain marker
-    tokens = [t for t in tokens if t != "|" and t != "C"]
-    nums = []
-    while tokens and re.fullmatch(r"-?\d+", tokens[-1]) and len(nums) < 2:
-        nums.insert(0, tokens.pop())
-    if two_nums_required and len(nums) != 2:
-        return None
-    if not nums:
-        return None
-    jersey = None
-    if tokens and re.fullmatch(r"-?\d+", tokens[0]):
-        jersey = tokens.pop(0)
-    name = " ".join(tokens).strip()
-    if not name:
-        return None
-    return jersey, name, [int(x) for x in nums]
+PLAYERS_DOM_JS = """() => {
+    // The /players table's columns are #, Nimi, O (games), P (points), an
+    // always-empty spacer column, V (fouls). Reading plain text and
+    // re-tokenizing on whitespace collapses that empty column away, which
+    // silently misaligned O/P/V onto the wrong fields (and glued the
+    // jersey number onto the name) for every player who had played a game.
+    // Reading cells by position avoids that entirely.
+    const tables = document.querySelectorAll('table');
+    for (const t of tables) {
+        const headerCells = Array.from(t.querySelectorAll('thead th, thead td')).map(c => c.textContent.trim());
+        if (!headerCells.join('|').includes('Nimi')) continue;
+        const rows = t.querySelectorAll('tbody tr');
+        const out = [];
+        for (const r of rows) {
+            const cells = Array.from(r.children).map(c => c.textContent.trim());
+            if (cells.length < 4) continue;
+            const name = cells[1];
+            if (!name) continue;
+            const toNum = (s) => (s === '' || s === undefined ? null : parseInt(s, 10));
+            out.push({
+                name: name,
+                games: toNum(cells[2]),
+                points: toNum(cells[3]),
+                fouls: cells.length > 5 ? toNum(cells[5]) : null,
+            });
+        }
+        return out;
+    }
+    return null;
+}"""
 
 
-def parse_players_page(lines):
-    """Season totals from /players: {name: {games, points}}"""
+def scrape_players_dom(page, url):
+    """Season totals from /players, read straight from the table DOM (see
+    PLAYERS_DOM_JS for why this replaced the old text-based parser).
+    Returns {name: {games, points, fouls}}."""
+    page.goto(url, wait_until="networkidle", timeout=45000)
+    page.wait_for_timeout(800)
+    rows = page.evaluate(PLAYERS_DOM_JS)
     out = {}
-    try:
-        start = lines.index("Pelaajat") + 1
-    except ValueError:
-        start = 0
-    try:
-        end = lines.index("Taustahenkilöt")
-    except ValueError:
-        end = len(lines)
-    for line in lines[start:end]:
-        if line in ("#", "Nimi", "O", "P", "O:", "Ottelut", "P:", "Pisteet"):
-            continue
-        parsed = split_name_row(line)
-        if not parsed:
-            continue
-        _, name, nums = parsed
-        games_p = nums[0]
-        points = nums[1] if len(nums) > 1 else 0
-        out[name] = {"games": games_p, "points": points}
+    for r in rows or []:
+        out[r["name"]] = {
+            "games": r["games"] or 0,
+            "points": r["points"] or 0,
+            "fouls": r["fouls"],
+        }
     return out
 
 
@@ -268,10 +272,9 @@ def main():
         page = browser.new_page(viewport={"width": 1280, "height": 2000})
 
         print("Fetching player season totals…", file=sys.stderr)
-        players_text = goto_text(
+        season_totals = scrape_players_dom(
             page, f"{BASE}/team/{TEAM_ID}/players?title=Honka+3&club_id={CLUB_ID}&season={SEASON}"
         )
-        season_totals = parse_players_page(norm_lines(players_text))
         known_names = set(season_totals.keys())
 
         print("Fetching results…", file=sys.stderr)
