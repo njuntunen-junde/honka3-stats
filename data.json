@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T23:04:33Z",
+  "generated_at": "2026-12-04T22:16:40Z",
   "team_title": "Honka 3",
   "season": "2026-2027",
   "season_totals": {
@@ -337,7 +337,38 @@
         "starting": true
       }
     },
-    "1005102": {},
+    "1005102": {
+      "Vanjoki Viljami": {
+        "pts": 0,
+        "fouls": 0,
+        "starting": false
+      },
+      "Kasko Tapio": {
+        "pts": 0,
+        "fouls": 0,
+        "starting": false
+      },
+      "Sirola Ilkka": {
+        "pts": 0,
+        "fouls": 0,
+        "starting": false
+      },
+      "Vanjoki Anselmi": {
+        "pts": 0,
+        "fouls": 0,
+        "starting": false
+      },
+      "Kasko Antti": {
+        "pts": 0,
+        "fouls": 0,
+        "starting": false
+      },
+      "Pitkänen Lauri Tapani": {
+        "pts": 0,
+        "fouls": 0,
+        "starting": false
+      }
+    },
     "1005095": {
       "Juntunen Niko": {
         "pts": 0,
