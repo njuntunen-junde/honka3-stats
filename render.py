@@ -369,7 +369,7 @@ def build_overview(teams):
 
 def build_overview_panel(teams, season):
     return f'''  <header>
-    <h1>Kaikki sarjat</h1>
+    <h1>Kelohalot sarjataulukot ja tilastot</h1>
     <p>Yhteenveto jokaisesta sarjasta · Kausi {season}</p>
   </header>
 
