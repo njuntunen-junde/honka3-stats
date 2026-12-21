@@ -46,7 +46,12 @@ TEAMS = [
     {"id": "5754379", "title": "Honka", "display": "Kelohalot-75"},
 ]
 
-WEEKDAY_DATE_RE = re.compile(r"^(ma|ti|ke|to|pe|la|su)\s+(\d{1,2}\.\d{1,2}\.)$")
+# The site writes dates as "la 12.9." within the season's first calendar
+# year, but once a game falls in the season's second calendar year (e.g.
+# a January 2027 fixture for the 2026-2027 season) it appends a 2-digit
+# year to disambiguate: "su 17.1.27". Both forms must match, or every
+# game dated in the new year silently disappears from parsing.
+WEEKDAY_DATE_RE = re.compile(r"^(ma|ti|ke|to|pe|la|su)\s+(\d{1,2}\.\d{1,2}\.(?:\d{2})?)$")
 TIME_RE = re.compile(r"^\d{1,2}:\d{2}$")
 
 
