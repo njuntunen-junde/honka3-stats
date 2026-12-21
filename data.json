@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-21T09:34:09Z",
+  "generated_at": "2026-12-21T10:02:56Z",
   "season": "2026-2027",
   "teams": [
     {
       "title": "Honka 3",
+      "display": "Honka 3",
       "subtitle": "Miesten III divisioona Eteläinen alue",
       "season_totals": {
         "Juntunen Niko": {
@@ -679,6 +680,7 @@
     },
     {
       "title": "Kelohalot-50",
+      "display": "Kelohalot-50",
       "subtitle": "Miehet 50-vuotiaat Eteläinen alue",
       "season_totals": {
         "Juntunen Niko": {
@@ -1317,6 +1319,7 @@
     },
     {
       "title": "Kelohalot 65",
+      "display": "Kelohalot 65",
       "subtitle": "Miehet 65-vuotiaat",
       "season_totals": {
         "Suhonen Timo": {
@@ -1579,6 +1582,211 @@
             "pts": 20,
             "fouls": 0,
             "starting": true
+          }
+        }
+      }
+    },
+    {
+      "title": "Kelohalot70",
+      "display": "Kelohalot70",
+      "subtitle": "Miehet 70-vuotiaat",
+      "season_totals": {
+        "Alkara Hassan": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Stankevitsch Rolf": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Suhonen Timo": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Säämänen Jorma": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Kallio Jukka": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Herold Ben": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Vanjoki Anssi": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Lindholm Asser": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Tjäder Harry": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Väljä Tapani": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Herrala Juhani": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Påhlson Erik": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Herold Kim": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Rekonen Seppo": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Tykkyläinen Pekka": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        }
+      },
+      "played": [],
+      "upcoming": [],
+      "match_ids": [],
+      "boxscores": {}
+    },
+    {
+      "title": "Honka",
+      "display": "Kelohalot-75",
+      "subtitle": "Miehet 75-vuotiaat",
+      "season_totals": {
+        "Tjäder Harry": {
+          "games": 1,
+          "points": 4,
+          "fouls": 3
+        },
+        "Stankevitsch Rolf": {
+          "games": 1,
+          "points": 8,
+          "fouls": 1
+        },
+        "Jalkanen Yrjö": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Punnonen Olli": {
+          "games": 1,
+          "points": 0,
+          "fouls": 0
+        },
+        "Manner Jussi": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Väänänen Ilkka": {
+          "games": 1,
+          "points": 0,
+          "fouls": 1
+        },
+        "Kallberg Veli-Pekka": {
+          "games": 1,
+          "points": 3,
+          "fouls": 1
+        },
+        "Påhlson Erik": {
+          "games": 1,
+          "points": 14,
+          "fouls": 0
+        },
+        "Herold Kim": {
+          "games": 1,
+          "points": 13,
+          "fouls": 1
+        },
+        "Ropponen Pekka": {
+          "games": 1,
+          "points": 0,
+          "fouls": 0
+        }
+      },
+      "played": [
+        {
+          "weekday": "ma",
+          "date": "2.11.",
+          "time": "13:00",
+          "competition": "Miehet 75-vuotiaat",
+          "venue": "Töölön Kisahalli, B-puoli, Helsinki",
+          "teamA": "TMP",
+          "scoreA": 36,
+          "scoreB": 42,
+          "teamB": "Honka",
+          "attendance": 10
+        }
+      ],
+      "upcoming": [],
+      "match_ids": [
+        "1020071"
+      ],
+      "boxscores": {
+        "1020071": {
+          "Tjäder Harry": {
+            "pts": 4,
+            "fouls": 3,
+            "starting": true
+          },
+          "Stankevitsch Rolf": {
+            "pts": 8,
+            "fouls": 1,
+            "starting": true
+          },
+          "Punnonen Olli": {
+            "pts": 0,
+            "fouls": 0,
+            "starting": false
+          },
+          "Väänänen Ilkka Heikki": {
+            "pts": 0,
+            "fouls": 1,
+            "starting": false
+          },
+          "Kallberg Veli-Pekka": {
+            "pts": 3,
+            "fouls": 1,
+            "starting": true
+          },
+          "Påhlson Erik": {
+            "pts": 14,
+            "fouls": 0,
+            "starting": true
+          },
+          "Herold Kim": {
+            "pts": 13,
+            "fouls": 1,
+            "starting": true
+          },
+          "Ropponen Pekka Juhani": {
+            "pts": 0,
+            "fouls": 0,
+            "starting": false
           }
         }
       }
