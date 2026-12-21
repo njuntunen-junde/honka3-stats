@@ -78,6 +78,7 @@ def build_team(team):
     derived_foul_games = {}
     derived_starts = {}
     derived_game_high = {}
+    derived_points = {}
     known_names = set(season_totals.keys())
 
     game_blocks = []
@@ -118,6 +119,7 @@ def build_team(team):
                 prev = derived_game_high.get(name)
                 if prev is None or pts_this_game > prev:
                     derived_game_high[name] = pts_this_game
+                derived_points[name] = derived_points.get(name, 0) + pts_this_game
 
         top3 = sorted(
             [(canon_name(n, known_names), r.get("pts") or 0) for n, r in roster.items()],
@@ -160,14 +162,24 @@ def build_team(team):
     for name, totals in season_totals.items():
         gp = totals["games"]
         pts = totals["points"]
+        dgp = derived_games.get(name)
+        # Some teams' /players season-totals page comes back all zeroes
+        # (confirmed live for Kelohalot-55 - the site itself hadn't
+        # aggregated that team's page yet, even though its one played
+        # game's own boxscore had real per-player numbers). When the
+        # official totals are empty but we have derived numbers from the
+        # boxscores we did scrape, use those instead of dropping the
+        # player from the table entirely.
+        if gp <= 0 and dgp:
+            gp = dgp
+            pts = derived_points.get(name, 0)
         if gp <= 0:
             continue
         ppg = pts / gp
-        dgp = derived_games.get(name)
         dw = derived_wins.get(name, 0)
         wp = (dw / dgp * 100) if dgp else None
         fouls_total = totals.get("fouls")
-        if fouls_total is not None:
+        if fouls_total is not None and totals["games"] > 0:
             fpg = fouls_total / gp
         else:
             fgp = derived_foul_games.get(name)
