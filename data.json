@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T10:25:55Z",
+  "generated_at": "2026-12-21T14:12:44Z",
   "season": "2026-2027",
   "teams": [
     {
@@ -1907,6 +1907,251 @@
           "last5": "HHHHH",
           "nextHome": false,
           "nextOpp": "Kelohalot-50"
+        }
+      ]
+    },
+    {
+      "title": "Kelohalot 55",
+      "display": "Kelohalot-55",
+      "subtitle": "Miehet 35-vuotiaat",
+      "season_totals": {
+        "Hautaviita Jaakko": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Juntunen Niko": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Kemilä Tommi": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Kilpi Jouni": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Nevasalo Miikka": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Rantala Pekka": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Sarlund Juha": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Vanjoki Jussi": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Airaksinen Manne": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Rauhansalo Klaus": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Mustonen Eero": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Tapanainen Mika": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Lassila Pertti": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Hietalahti Olli": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Rautila Mika": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Nieminen Henrik": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Asanpour Arash": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Seppänen Harri": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Björklund Vesa": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Mattila Kari": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Ristaniemi Juhani": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        }
+      },
+      "played": [
+        {
+          "weekday": "su",
+          "date": "25.10.",
+          "time": "20:40",
+          "competition": "Miehet 55-vuotiaat",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot 55",
+          "scoreA": 43,
+          "scoreB": 55,
+          "teamB": "WaPa55",
+          "attendance": null
+        }
+      ],
+      "upcoming": [
+        {
+          "weekday": "ke",
+          "date": "13.1.27",
+          "time": "17:30",
+          "venue": "Helsingin Urheilutalo, Helsinki",
+          "teamA": "Kisis",
+          "teamB": "Kelohalot 55",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "7.2.27",
+          "time": "18:10",
+          "venue": "Vartiokylän yläaste, Helsinki",
+          "teamA": "WaPa55",
+          "teamB": "Kelohalot 55",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "21.3.27",
+          "time": "20:40",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot 55",
+          "teamB": "Kisis",
+          "notes": []
+        }
+      ],
+      "match_ids": [
+        "1020102"
+      ],
+      "boxscores": {
+        "1020102": {
+          "Juntunen Niko": {
+            "pts": 14,
+            "fouls": 4,
+            "starting": true
+          },
+          "Asanpour Arash": {
+            "pts": 2,
+            "fouls": 2,
+            "starting": false
+          },
+          "Lassila Pertti": {
+            "pts": 6,
+            "fouls": 3,
+            "starting": true
+          },
+          "Hietalahti Olli": {
+            "pts": 12,
+            "fouls": 4,
+            "starting": true
+          },
+          "Kemilä Tommi Tapani": {
+            "pts": 7,
+            "fouls": 1,
+            "starting": true
+          },
+          "Nieminen Henrik": {
+            "pts": 0,
+            "fouls": 1,
+            "starting": false
+          },
+          "Björklund Vesa": {
+            "pts": 2,
+            "fouls": 2,
+            "starting": true
+          },
+          "Mattila Kari": {
+            "pts": 0,
+            "fouls": 2,
+            "starting": false
+          },
+          "Sarlund Juha": {
+            "pts": 0,
+            "fouls": 1,
+            "starting": false
+          }
+        }
+      },
+      "standings": [
+        {
+          "rank": "1",
+          "team": "Kisis",
+          "played": "1",
+          "wins": "1",
+          "losses": "0",
+          "scores": "67–52",
+          "points": "2",
+          "last5": "V",
+          "nextHome": true,
+          "nextOpp": "Kelohalot 55"
+        },
+        {
+          "rank": "2",
+          "team": "WaPa55",
+          "played": "2",
+          "wins": "1",
+          "losses": "1",
+          "scores": "107–110",
+          "points": "2",
+          "last5": "VH",
+          "nextHome": true,
+          "nextOpp": "Kelohalot 55"
+        },
+        {
+          "rank": "3",
+          "team": "Kelohalot 55",
+          "played": "1",
+          "wins": "0",
+          "losses": "1",
+          "scores": "43–55",
+          "points": "0",
+          "last5": "H",
+          "nextHome": false,
+          "nextOpp": "Kisis"
         }
       ]
     },
