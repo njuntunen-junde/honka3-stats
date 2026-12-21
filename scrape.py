@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Scrapes tulospalvelu.basket.fi for Honka 3 (Miesten III divisioona, Eteläinen alue)
-and writes data.json with everything render.py needs.
+Scrapes tulospalvelu.basket.fi for each team in TEAMS and writes data.json
+with everything render.py needs (one entry per team under "teams").
 
 Only reads public, rendered pages on tulospalvelu.basket.fi (allowed by its
 robots.txt — only /person/ is disallowed there). Does NOT call the
@@ -13,15 +13,22 @@ import re
 import sys
 import time
 from pathlib import Path
+from urllib.parse import quote_plus
 
 from playwright.sync_api import sync_playwright
 
-TEAM_ID = "815"
 CLUB_ID = "1515"
 SEASON = "2026-2027"
-TEAM_TITLE = "Honka 3"
 BASE = "https://tulospalvelu.basket.fi"
 OUT = Path(__file__).parent / "data.json"
+
+# Every team this site builds. Same club & season for both; add more teams
+# here (id + title, as they appear in tulospalvelu.basket.fi's own URLs) to
+# cover additional squads.
+TEAMS = [
+    {"id": "815", "title": "Honka 3"},
+    {"id": "4739249", "title": "Kelohalot-50"},
+]
 
 WEEKDAY_DATE_RE = re.compile(r"^(ma|ti|ke|to|pe|la|su)\s+(\d{1,2}\.\d{1,2}\.)$")
 TIME_RE = re.compile(r"^\d{1,2}:\d{2}$")
@@ -174,6 +181,19 @@ def scrape_players_dom(page, url):
     return out
 
 
+def scrape_subtitle(page):
+    """Reads the league/category name the site shows next to the team's name
+    (e.g. "Miesten III divisioona, Eteläinen alue" or "Miehet 50-vuotiaat
+    Eteläinen alue") straight from the page header, rather than hardcoding
+    one subtitle per team. Call right after navigating to a team page."""
+    try:
+        return page.evaluate(
+            "() => (document.querySelector('.teamcategory') || {}).textContent"
+        ).strip()
+    except Exception:
+        return ""
+
+
 LINEUPS_DOM_JS = """(teamTitle) => {
     // Vuetify's v-data-table wraps every cell's text in two sub-divs even
     // at desktop widths: .v-data-table__td-title (a hidden header label,
@@ -252,10 +272,10 @@ def parse_events_fallback(text, known_honka_names):
     return roster if roster else None
 
 
-def collect_match_ids(page, path):
+def collect_match_ids(page, path, title):
     """The results/fixture lists are virtualized; scroll repeatedly to force
     every row into the DOM and collect every /match/<id>/... link."""
-    page.goto(f"{BASE}{path}?title=Honka+3&club_id={CLUB_ID}&season={SEASON}",
+    page.goto(f"{BASE}{path}?title={quote_plus(title)}&club_id={CLUB_ID}&season={SEASON}",
               wait_until="networkidle", timeout=45000)
     page.wait_for_timeout(1000)
     ids = []
@@ -277,63 +297,80 @@ def collect_match_ids(page, path):
     return ids
 
 
-def main():
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": 1280, "height": 2000})
+def scrape_team(page, team_id, team_title):
+    """Scrapes everything render.py needs for one team and returns it as a
+    dict (everything except generated_at/season, which are season-wide)."""
+    print(f"[{team_title}] Fetching player season totals…", file=sys.stderr)
+    players_url = f"{BASE}/team/{team_id}/players?title={quote_plus(team_title)}&club_id={CLUB_ID}&season={SEASON}"
+    season_totals = scrape_players_dom(page, players_url)
+    known_names = set(season_totals.keys())
+    subtitle = scrape_subtitle(page)
 
-        print("Fetching player season totals…", file=sys.stderr)
-        season_totals = scrape_players_dom(
-            page, f"{BASE}/team/{TEAM_ID}/players?title=Honka+3&club_id={CLUB_ID}&season={SEASON}"
-        )
-        known_names = set(season_totals.keys())
+    print(f"[{team_title}] Fetching results…", file=sys.stderr)
+    results_text = goto_text(
+        page, f"{BASE}/team/{team_id}/results?title={quote_plus(team_title)}&club_id={CLUB_ID}&season={SEASON}"
+    )
+    played = parse_results(norm_lines(results_text))
 
-        print("Fetching results…", file=sys.stderr)
-        results_text = goto_text(page, f"{BASE}/team/{TEAM_ID}/results?title=Honka+3&club_id={CLUB_ID}&season={SEASON}")
-        played = parse_results(norm_lines(results_text))
+    print(f"[{team_title}] Fetching fixture…", file=sys.stderr)
+    fixture_text = goto_text(
+        page, f"{BASE}/team/{team_id}/fixture?title={quote_plus(team_title)}&club_id={CLUB_ID}&season={SEASON}"
+    )
+    upcoming = parse_fixture(norm_lines(fixture_text))
 
-        print("Fetching fixture…", file=sys.stderr)
-        fixture_text = goto_text(page, f"{BASE}/team/{TEAM_ID}/fixture?title=Honka+3&club_id={CLUB_ID}&season={SEASON}")
-        upcoming = parse_fixture(norm_lines(fixture_text))
+    print(f"[{team_title}] Collecting match ids from results list…", file=sys.stderr)
+    match_ids = collect_match_ids(page, f"/team/{team_id}/results", team_title)
+    print(f"  found {len(match_ids)} match ids", file=sys.stderr)
 
-        print("Collecting match ids from results list…", file=sys.stderr)
-        match_ids = collect_match_ids(page, f"/team/{TEAM_ID}/results")
-        print(f"  found {len(match_ids)} match ids", file=sys.stderr)
-
-        boxscores = {}
-        for mid in match_ids:
-            try:
-                rows = goto_lineups_dom(page, mid, TEAM_TITLE)
-                if rows is None:
-                    print(f"  {mid}: lineups empty, falling back to /events", file=sys.stderr)
-                    ev_text = goto_text(page, f"{BASE}/match/{mid}/events", settle=800)
-                    roster = parse_events_fallback(ev_text, known_names)
-                else:
-                    roster = {
-                        r["name"]: {
-                            "pts": r["pts"],
-                            "fouls": r["fouls"],
-                            "starting": r["starting"],
-                        }
-                        for r in rows
+    boxscores = {}
+    for mid in match_ids:
+        try:
+            rows = goto_lineups_dom(page, mid, team_title)
+            if rows is None:
+                print(f"  {mid}: lineups empty, falling back to /events", file=sys.stderr)
+                ev_text = goto_text(page, f"{BASE}/match/{mid}/events", settle=800)
+                roster = parse_events_fallback(ev_text, known_names)
+            else:
+                roster = {
+                    r["name"]: {
+                        "pts": r["pts"],
+                        "fouls": r["fouls"],
+                        "starting": r["starting"],
                     }
-                boxscores[mid] = roster or {}
-            except Exception as e:
-                print(f"  {mid}: FAILED ({e}) — keeping empty boxscore", file=sys.stderr)
-                boxscores[mid] = {}
-            time.sleep(0.3)
+                    for r in rows
+                }
+            boxscores[mid] = roster or {}
+        except Exception as e:
+            print(f"  {mid}: FAILED ({e}) — keeping empty boxscore", file=sys.stderr)
+            boxscores[mid] = {}
+        time.sleep(0.3)
 
-        browser.close()
-
-    data = {
-        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "team_title": TEAM_TITLE,
-        "season": SEASON,
+    return {
+        "title": team_title,
+        "subtitle": subtitle,
         "season_totals": season_totals,
         "played": played,
         "upcoming": upcoming,
         "match_ids": match_ids,
         "boxscores": boxscores,
+    }
+
+
+def main():
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1280, "height": 2000})
+
+        teams_out = []
+        for team in TEAMS:
+            teams_out.append(scrape_team(page, team["id"], team["title"]))
+
+        browser.close()
+
+    data = {
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "season": SEASON,
+        "teams": teams_out,
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote {OUT}", file=sys.stderr)

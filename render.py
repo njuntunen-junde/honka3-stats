@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""Builds index.html from data.json. Pure string templating, no deps."""
+"""Builds index.html from data.json. Pure string templating, no deps.
+
+data.json has one entry per team under "teams"; build_team() renders one
+team's panel, and build() wraps every team's panel in a tabbed shell so a
+single page can show Honka 3, Kelohalot-50, etc., each as its own tab.
+"""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 DATA = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
-TEAM = DATA["team_title"]
-
-MONTHS_FI = {}
 
 
 def esc(s):
     return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def is_honka(name):
-    return name == TEAM
+def slugify(s):
+    s = s.lower().strip()
+    s = re.sub(r"[^a-z0-9äöå]+", "-", s)
+    return s.strip("-") or "team"
 
 
 def canon_name(raw, known_names):
@@ -30,20 +35,24 @@ def canon_name(raw, known_names):
     return raw
 
 
-def game_result(g):
-    """Returns (honka_pts, opp_pts, won, home) for a played game."""
-    if is_honka(g["teamA"]):
-        return g["scoreA"], g["scoreB"], g["scoreA"] > g["scoreB"], True
-    else:
-        return g["scoreB"], g["scoreA"], g["scoreB"] > g["scoreA"], False
+def build_team(team):
+    team_name = team["title"]
 
+    def is_this_team(name):
+        return name == team_name
 
-def build():
-    played = DATA["played"]  # newest first
-    match_ids = DATA["match_ids"]
-    boxscores = DATA["boxscores"]
-    season_totals = DATA["season_totals"]
-    upcoming = DATA["upcoming"]
+    def game_result(g):
+        """Returns (team_pts, opp_pts, won, home) for a played game."""
+        if is_this_team(g["teamA"]):
+            return g["scoreA"], g["scoreB"], g["scoreA"] > g["scoreB"], True
+        else:
+            return g["scoreB"], g["scoreA"], g["scoreB"] > g["scoreA"], False
+
+    played = team["played"]  # newest first
+    match_ids = team["match_ids"]
+    boxscores = team["boxscores"]
+    season_totals = team["season_totals"]
+    upcoming = team["upcoming"]
 
     linked = len(match_ids) == len(played)
 
@@ -107,10 +116,10 @@ def build():
 
         badge_cls = "W" if won else "L"
         badge_letter = "V" if won else "H"
-        if is_honka(g["teamA"]):
-            teams_html = f'<span class="honka">{esc(TEAM)}</span> – {esc(g["teamB"])}'
+        if is_this_team(g["teamA"]):
+            teams_html = f'<span class="honka">{esc(team_name)}</span> – {esc(g["teamB"])}'
         else:
-            teams_html = f'{esc(g["teamA"])} – <span class="honka">{esc(TEAM)}</span>'
+            teams_html = f'{esc(g["teamA"])} – <span class="honka">{esc(team_name)}</span>'
         score_html = f'{g["scoreA"]}–{g["scoreB"]}'
 
         if roster and any(v.get("pts") for v in roster.values()):
@@ -201,10 +210,10 @@ def build():
     # upcoming
     upcoming_html = []
     for u in upcoming:
-        if is_honka(u["teamA"]):
-            opp_html = f'<span class="honka">{esc(TEAM)}</span> – {esc(u["teamB"])}'
+        if is_this_team(u["teamA"]):
+            opp_html = f'<span class="honka">{esc(team_name)}</span> – {esc(u["teamB"])}'
         else:
-            opp_html = f'{esc(u["teamA"])} – <span class="honka">{esc(TEAM)}</span>'
+            opp_html = f'{esc(u["teamA"])} – <span class="honka">{esc(team_name)}</span>'
         note = f' <span class="postponed">({esc(u["notes"][0])})</span>' if u.get("notes") else ""
         upcoming_html.append(f'''    <div class="upcoming-item">
       <div class="when"><div class="d">{u["weekday"].capitalize()} {esc(u["date"])}</div><div class="t">{esc(u.get("time") or "")}</div></div>
@@ -223,29 +232,120 @@ def build():
         for g in last5
     )
 
-    html = TEMPLATE.format(
-        team=esc(TEAM),
+    slug = slugify(team_name)
+    games_card = (
+        f'    <h2>Pelatut ottelut ({len(played)})</h2>\n' + "\n\n".join(game_blocks)
+        if game_blocks else
+        '    <h2>Pelatut ottelut (0)</h2>\n    <p style="color:var(--muted);">Ei vielä pelattuja otteluita.</p>'
+    )
+    upcoming_card = (
+        "\n\n".join(upcoming_html)
+        if upcoming_html else
+        '    <p style="color:var(--muted);">Ei tulevia otteluita tiedossa.</p>'
+    )
+
+    return PANEL_TEMPLATE.format(
+        slug=slug,
+        team=esc(team_name),
+        subtitle=esc(team.get("subtitle") or ""),
         season=DATA["season"],
         record=record,
         pf=pf_total, pa=pa_total, diff=diff_s,
         home_record=f"{home_w}–{home_l}", home_score=f"{home_pf}–{home_pa}", home_n=home_w + home_l,
         away_record=f"{away_w}–{away_l}", away_score=f"{away_pf}–{away_pa}", away_n=away_w + away_l,
-        n_played=len(played),
-        games_html="\n\n".join(game_blocks),
+        games_card=games_card,
         player_rows_html="\n".join(player_rows_html),
-        upcoming_html="\n\n".join(upcoming_html),
+        upcoming_card=upcoming_card,
         streak_html=streak_html,
+    )
+
+
+def build():
+    teams = DATA["teams"]
+    panels = []
+    tabs_nav = []
+    for i, team in enumerate(teams):
+        slug = slugify(team["title"])
+        active = " active" if i == 0 else ""
+        display = "block" if i == 0 else "none"
+        tabs_nav.append(f'<button class="team-tab{active}" data-team="{slug}">{esc(team["title"])}</button>')
+        panels.append(f'<div class="team-panel" data-team="{slug}" style="display:{display}">\n{build_team(team)}\n</div>')
+
+    team_names = " · ".join(t["title"] for t in teams)
+    html = SHELL_TEMPLATE.format(
+        page_title=esc(team_names),
+        tabs_nav="\n    ".join(tabs_nav),
+        panels="\n\n  ".join(panels),
+        season=DATA["season"],
+        team_names=esc(team_names),
         generated_at=DATA["generated_at"],
     )
     (ROOT / "index.html").write_text(html, encoding="utf-8")
     print("Wrote index.html")
 
 
-TEMPLATE = """<!DOCTYPE html>
+PANEL_TEMPLATE = """  <header>
+    <h1>{team}</h1>
+    <p>{subtitle} · Kausi {season}</p>
+    <div class="standing">
+      <div class="stat"><div class="num">{record}</div><div class="lbl">Voitot–Tappiot</div></div>
+      <div class="stat"><div class="num">{pf}–{pa}</div><div class="lbl">Koripisteet</div></div>
+      <div class="stat"><div class="num">{diff}</div><div class="lbl">Ero</div></div>
+    </div>
+    <div class="streak" title="5 viimeisintä ottelua, vanhin vasemmalla">{streak_html}</div>
+  </header>
+
+  <div class="split-row">
+    <div class="card">
+      <h2>Kotiottelut</h2>
+      <div class="splitbig">{home_record}</div>
+      <div class="splitsub">{home_score} ({home_n} ottelua)</div>
+    </div>
+    <div class="card">
+      <h2>Vierasottelut</h2>
+      <div class="splitbig">{away_record}</div>
+      <div class="splitsub">{away_score} ({away_n} ottelua)</div>
+    </div>
+  </div>
+
+  <div class="card">
+{games_card}
+  </div>
+
+  <div class="card">
+    <h2>Pelaajatilastot <span style="opacity:.6;">· klikkaa saraketta sortataksesi</span></h2>
+    <table class="stats-table" id="stats-table-{slug}">
+      <thead>
+        <tr>
+          <th class="rank-cell">#</th>
+          <th class="sortable" data-key="name" data-type="str">Pelaaja<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="gp" data-type="num">Ott.<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="pts" data-type="num">Pist.<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell active" data-key="ppg" data-type="num" data-dir="desc">Piste-ka<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="high" data-type="num">Game-high<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="fouls" data-type="num">Virheet<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="fpg" data-type="num">Virhe-ka<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="starts" data-type="num">Aloitusviisikko-%<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="wp" data-type="num">Voitto-%<span class="arrow">▲▼</span></th>
+        </tr>
+      </thead>
+      <tbody>
+{player_rows_html}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Seuraavat ottelut</h2>
+{upcoming_card}
+  </div>"""
+
+
+SHELL_TEMPLATE = """<!DOCTYPE html>
 <html lang="fi">
 <head>
 <meta charset="UTF-8">
-<title>{team} – kausiyhteenveto</title>
+<title>{page_title} – kausiyhteenveto</title>
 <style>
   :root{{
     --bg:#0a0e1a;
@@ -270,6 +370,14 @@ TEMPLATE = """<!DOCTYPE html>
     min-height:100%;
   }}
   .wrap{{max-width:900px;margin:0 auto;}}
+  .team-tabs{{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}}
+  .team-tab{{
+    font:inherit;cursor:pointer;color:var(--muted);background:var(--card);
+    border:1px solid var(--card-border);border-radius:10px;padding:10px 18px;
+    font-weight:700;font-size:14px;transition:color .15s,border-color .15s;
+  }}
+  .team-tab:hover{{color:var(--text);}}
+  .team-tab.active{{color:#cdd7ff;border-color:rgba(205,215,255,.4);background:linear-gradient(135deg, rgba(59,130,246,.18), rgba(139,92,246,.14));}}
   header{{
     position:relative; overflow:hidden;
     background:linear-gradient(135deg, rgba(59,130,246,.18), rgba(139,92,246,.14));
@@ -370,69 +478,29 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 <div class="wrap">
 
-  <header>
-    <h1>{team}</h1>
-    <p>Miesten III divisioona, Eteläinen alue A-lohko · Kausi {season}</p>
-    <div class="standing">
-      <div class="stat"><div class="num">{record}</div><div class="lbl">Voitot–Tappiot</div></div>
-      <div class="stat"><div class="num">{pf}–{pa}</div><div class="lbl">Koripisteet</div></div>
-      <div class="stat"><div class="num">{diff}</div><div class="lbl">Ero</div></div>
-    </div>
-    <div class="streak" title="5 viimeisintä ottelua, vanhin vasemmalla">{streak_html}</div>
-  </header>
-
-  <div class="split-row">
-    <div class="card">
-      <h2>Kotiottelut</h2>
-      <div class="splitbig">{home_record}</div>
-      <div class="splitsub">{home_score} ({home_n} ottelua)</div>
-    </div>
-    <div class="card">
-      <h2>Vierasottelut</h2>
-      <div class="splitbig">{away_record}</div>
-      <div class="splitsub">{away_score} ({away_n} ottelua)</div>
-    </div>
+  <div class="team-tabs">
+    {tabs_nav}
   </div>
 
-  <div class="card">
-    <h2>Pelatut ottelut ({n_played})</h2>
-{games_html}
-  </div>
+  {panels}
 
-  <div class="card">
-    <h2>Pelaajatilastot <span style="opacity:.6;">· klikkaa saraketta sortataksesi</span></h2>
-    <table id="stats-table">
-      <thead>
-        <tr>
-          <th class="rank-cell">#</th>
-          <th class="sortable" data-key="name" data-type="str">Pelaaja<span class="arrow">▲▼</span></th>
-          <th class="sortable num-cell" data-key="gp" data-type="num">Ott.<span class="arrow">▲▼</span></th>
-          <th class="sortable num-cell" data-key="pts" data-type="num">Pist.<span class="arrow">▲▼</span></th>
-          <th class="sortable num-cell active" data-key="ppg" data-type="num" data-dir="desc">Piste-ka<span class="arrow">▲▼</span></th>
-          <th class="sortable num-cell" data-key="high" data-type="num">Game-high<span class="arrow">▲▼</span></th>
-          <th class="sortable num-cell" data-key="fouls" data-type="num">Virheet<span class="arrow">▲▼</span></th>
-          <th class="sortable num-cell" data-key="fpg" data-type="num">Virhe-ka<span class="arrow">▲▼</span></th>
-          <th class="sortable num-cell" data-key="starts" data-type="num">Aloitusviisikko-%<span class="arrow">▲▼</span></th>
-          <th class="sortable num-cell" data-key="wp" data-type="num">Voitto-%<span class="arrow">▲▼</span></th>
-        </tr>
-      </thead>
-      <tbody>
-{player_rows_html}
-      </tbody>
-    </table>
-  </div>
-
-  <div class="card">
-    <h2>Seuraavat ottelut</h2>
-{upcoming_html}
-  </div>
-
-  <footer>Lähde: tulospalvelu.basket.fi · {team}, kausi {season} · Voitto-% laskettu kunkin pelaajan pelaamista otteluista, kun kokoonpanotieto on saatavilla · Päivittyy automaattisesti pelin jälkeisenä iltana · Päivitetty {generated_at}</footer>
+  <footer>Lähde: tulospalvelu.basket.fi · {team_names}, kausi {season} · Voitto-% laskettu kunkin pelaajan pelaamista otteluista, kun kokoonpanotieto on saatavilla · Päivittyy automaattisesti pelin jälkeisenä iltana · Päivitetty {generated_at}</footer>
 </div>
 
 <script>
 (function(){{
-  var table = document.getElementById('stats-table');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.team-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.team-panel'));
+
+  tabs.forEach(function(tab){{
+    tab.addEventListener('click', function(){{
+      var target = tab.getAttribute('data-team');
+      tabs.forEach(function(t){{ t.classList.toggle('active', t === tab); }});
+      panels.forEach(function(p){{ p.style.display = (p.getAttribute('data-team') === target) ? 'block' : 'none'; }});
+    }});
+  }});
+
+  Array.prototype.slice.call(document.querySelectorAll('table.stats-table')).forEach(function(table){{
   var tbody = table.querySelector('tbody');
   var ths = Array.prototype.slice.call(table.querySelectorAll('th.sortable'));
 
@@ -474,6 +542,7 @@ TEMPLATE = """<!DOCTYPE html>
   }});
 
   renumber();
+  }});
 }})();
 </script>
 </body>
