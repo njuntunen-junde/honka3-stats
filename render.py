@@ -245,9 +245,13 @@ def build_team(team):
         '    <p style="color:var(--muted);">Ei tulevia otteluita tiedossa.</p>'
     )
 
-    # next game (featured box right under the header)
-    if upcoming:
-        nxt = upcoming[0]
+    # next game (featured box right under the header). Skip games with a
+    # note (e.g. "Ottelu siirtyy" - postponed, no confirmed new date) so
+    # this shows the actual next game to be played, not a stale postponed
+    # one that's merely still sitting first in the fixture list.
+    next_candidates = [u for u in upcoming if not u.get("notes")]
+    if next_candidates:
+        nxt = next_candidates[0]
         if is_this_team(nxt["teamA"]):
             next_opp_html = f'<span class="honka">{esc(display_name)}</span> – {esc(nxt["teamB"])}'
         else:
