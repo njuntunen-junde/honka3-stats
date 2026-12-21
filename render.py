@@ -395,7 +395,6 @@ def build():
 
     team_names = " · ".join((t.get("display") or t["title"]) for t in teams)
     html = SHELL_TEMPLATE.format(
-        page_title=esc(team_names),
         tabs_nav="\n    ".join(tabs_nav),
         panels="\n\n  ".join(panels),
         season=DATA["season"],
@@ -473,7 +472,7 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<title>SISÄINEN KÄYTTÖ SALLITTU – {page_title} – kausiyhteenveto</title>
+<title>SISÄINEN KÄYTTÖ SALLITTU – Kelohalot - kausiyhteenveto - kaikki</title>
 <style>
   :root{{
     --bg:#336666;
