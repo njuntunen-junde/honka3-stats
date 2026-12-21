@@ -215,6 +215,47 @@ def scrape_subtitle(page):
         return ""
 
 
+STANDINGS_DOM_JS = """() => {
+    // The /team/{id}/info page's first table is the whole division's
+    // standings (every team in the league, not just this one). Columns:
+    // #, an expand-icon column (always empty), Joukkue (team), O (played),
+    // V (wins), T (losses), Teht (points for-against), P (league points),
+    // "5 viim" (last 5 results as a run of V/H letters), Seuraava (next
+    // opponent, prefixed "vs"/"@" for home/away with no space - glued
+    // straight onto the name).
+    const table = document.querySelector('table');
+    if (!table) return [];
+    const rows = Array.from(table.querySelectorAll('tbody tr'));
+    return rows.map(tr => {
+        const c = Array.from(tr.children).map(td => td.textContent.replace(/\\s+/g, ' ').trim());
+        const nextRaw = c[9] || '';
+        let nextHome = null, nextOpp = '';
+        if (nextRaw.startsWith('vs')) { nextHome = true; nextOpp = nextRaw.slice(2); }
+        else if (nextRaw.startsWith('@')) { nextHome = false; nextOpp = nextRaw.slice(1); }
+        return {
+            rank: c[0], team: c[2], played: c[3], wins: c[4], losses: c[5],
+            scores: c[6], points: c[7], last5: c[8],
+            nextHome: nextHome, nextOpp: nextOpp,
+        };
+    });
+}"""
+
+
+def scrape_standings(page, team_id, team_title):
+    """Scrapes the whole division's standings table from this team's /info
+    page. Returns a list of row dicts (one per team in the division), or
+    [] if the table couldn't be found/parsed."""
+    url = f"{BASE}/team/{team_id}/info?title={quote_plus(team_title)}&club_id={CLUB_ID}&season={SEASON}"
+    try:
+        page.goto(url, wait_until="networkidle", timeout=45000)
+        page.wait_for_timeout(900)
+        rows = page.evaluate(STANDINGS_DOM_JS)
+        return rows or []
+    except Exception as e:
+        print(f"[{team_title}] standings FAILED ({e}) — leaving empty", file=sys.stderr)
+        return []
+
+
 LINEUPS_DOM_JS = """(teamTitle) => {
     // Vuetify's v-data-table wraps every cell's text in two sub-divs even
     // at desktop widths: .v-data-table__td-title (a hidden header label,
@@ -333,6 +374,9 @@ def scrape_team(page, team_id, team_title, display=None):
     known_names = set(season_totals.keys())
     subtitle = scrape_subtitle(page)
 
+    print(f"[{team_title}] Fetching division standings…", file=sys.stderr)
+    standings = scrape_standings(page, team_id, team_title)
+
     print(f"[{team_title}] Fetching results…", file=sys.stderr)
     results_text = goto_text(
         page, f"{BASE}/team/{team_id}/results?title={quote_plus(team_title)}&club_id={CLUB_ID}&season={SEASON}"
@@ -381,6 +425,7 @@ def scrape_team(page, team_id, team_title, display=None):
         "upcoming": upcoming,
         "match_ids": match_ids,
         "boxscores": boxscores,
+        "standings": standings,
     }
 
 
