@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T08:49:38Z",
+  "generated_at": "2026-12-21T08:53:48Z",
   "team_title": "Honka 3",
   "season": "2026-2027",
   "season_totals": {
@@ -263,412 +263,412 @@
   ],
   "boxscores": {
     "1005127": {
-      "NimiJuntunen Niko": {
-        "pts": null,
-        "fouls": null,
+      "Juntunen Niko": {
+        "pts": 0,
+        "fouls": 1,
         "starting": true
       },
-      "NimiKasko Tapio": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Tapio": {
+        "pts": 10,
+        "fouls": 0,
         "starting": true
       },
-      "NimiSirola Ilkka": {
-        "pts": null,
-        "fouls": null,
+      "Sirola Ilkka": {
+        "pts": 17,
+        "fouls": 4,
         "starting": true
       },
-      "NimiWilson Jamar": {
-        "pts": null,
-        "fouls": null,
+      "Wilson Jamar": {
+        "pts": 11,
+        "fouls": 1,
         "starting": false
       },
-      "NimiVanjoki Anselmi": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Anselmi": {
+        "pts": 25,
+        "fouls": 0,
         "starting": true
       },
-      "NimiKasko Antti": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Antti": {
+        "pts": 13,
+        "fouls": 3,
         "starting": true
       },
-      "NimiPitkänen Lauri Tapani": {
-        "pts": null,
-        "fouls": null,
+      "Pitkänen Lauri Tapani": {
+        "pts": 2,
+        "fouls": 1,
         "starting": false
       }
     },
     "1005115": {
-      "NimiJuntunen Niko": {
-        "pts": null,
-        "fouls": null,
+      "Juntunen Niko": {
+        "pts": 5,
+        "fouls": 2,
         "starting": true
       },
-      "NimiVanjoki Viljami": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Viljami": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiKasko Tapio": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Tapio": {
+        "pts": 6,
+        "fouls": 0,
         "starting": true
       },
-      "NimiSirola Ilkka": {
-        "pts": null,
-        "fouls": null,
+      "Sirola Ilkka": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiVäänänen Jukka-Pekka": {
-        "pts": null,
-        "fouls": null,
+      "Väänänen Jukka-Pekka": {
+        "pts": 16,
+        "fouls": 1,
         "starting": true
       },
-      "NimiVanjoki Anselmi": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Anselmi": {
+        "pts": 21,
+        "fouls": 0,
         "starting": true
       },
-      "NimiKasko Antti": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Antti": {
+        "pts": 26,
+        "fouls": 0,
         "starting": true
       },
-      "NimiPitkänen Lauri Tapani": {
-        "pts": null,
-        "fouls": null,
+      "Pitkänen Lauri Tapani": {
+        "pts": 2,
+        "fouls": 1,
         "starting": false
       }
     },
     "1005109": {
-      "NimiJuntunen Niko": {
-        "pts": null,
-        "fouls": null,
+      "Juntunen Niko": {
+        "pts": 0,
+        "fouls": 1,
         "starting": false
       },
-      "NimiVanjoki Viljami": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Viljami": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiKasko Tapio": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Tapio": {
+        "pts": 5,
+        "fouls": 0,
         "starting": true
       },
-      "NimiVäänänen Jukka-Pekka": {
-        "pts": null,
-        "fouls": null,
+      "Väänänen Jukka-Pekka": {
+        "pts": 28,
+        "fouls": 1,
         "starting": true
       },
-      "NimiVanjoki Anselmi": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Anselmi": {
+        "pts": 17,
+        "fouls": 1,
         "starting": true
       },
-      "NimiKasko Antti": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Antti": {
+        "pts": 23,
+        "fouls": 3,
         "starting": true
       },
-      "NimiPitkänen Lauri Tapani": {
-        "pts": null,
-        "fouls": null,
+      "Pitkänen Lauri Tapani": {
+        "pts": 6,
+        "fouls": 2,
         "starting": true
       }
     },
     "1005102": {
-      "NimiVanjoki Viljami": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Viljami": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiKasko Tapio": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Tapio": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiSirola Ilkka": {
-        "pts": null,
-        "fouls": null,
+      "Sirola Ilkka": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiVanjoki Anselmi": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Anselmi": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiKasko Antti": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Antti": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiPitkänen Lauri Tapani": {
-        "pts": null,
-        "fouls": null,
+      "Pitkänen Lauri Tapani": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       }
     },
     "1005095": {
-      "NimiJuntunen Niko": {
-        "pts": null,
-        "fouls": null,
+      "Juntunen Niko": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiVanjoki Viljami": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Viljami": {
+        "pts": 15,
+        "fouls": 1,
         "starting": true
       },
-      "NimiKasko Tapio": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Tapio": {
+        "pts": 6,
+        "fouls": 1,
         "starting": false
       },
-      "NimiSirola Ilkka": {
-        "pts": null,
-        "fouls": null,
+      "Sirola Ilkka": {
+        "pts": 6,
+        "fouls": 3,
         "starting": true
       },
-      "NimiWilson Jamar": {
-        "pts": null,
-        "fouls": null,
+      "Wilson Jamar": {
+        "pts": 26,
+        "fouls": 1,
         "starting": true
       },
-      "NimiVanjoki Anselmi": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Anselmi": {
+        "pts": 8,
+        "fouls": 1,
         "starting": true
       },
-      "NimiKasko Antti": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Antti": {
+        "pts": 6,
+        "fouls": 1,
         "starting": true
       },
-      "NimiPitkänen Lauri Tapani": {
-        "pts": null,
-        "fouls": null,
+      "Pitkänen Lauri Tapani": {
+        "pts": 0,
+        "fouls": 1,
         "starting": false
       }
     },
     "1005088": {
-      "NimiJuntunen Niko": {
-        "pts": null,
-        "fouls": null,
+      "Juntunen Niko": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiVanjoki Viljami": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Viljami": {
+        "pts": 7,
+        "fouls": 0,
         "starting": false
       },
-      "NimiKasko Tapio": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Tapio": {
+        "pts": 0,
+        "fouls": 1,
         "starting": false
       },
-      "NimiSirola Ilkka": {
-        "pts": null,
-        "fouls": null,
+      "Sirola Ilkka": {
+        "pts": 11,
+        "fouls": 1,
         "starting": true
       },
-      "NimiSuotamo Joonas": {
-        "pts": null,
-        "fouls": null,
+      "Suotamo Joonas": {
+        "pts": 5,
+        "fouls": 0,
         "starting": false
       },
-      "NimiVäänänen Jukka-Pekka": {
-        "pts": null,
-        "fouls": null,
+      "Väänänen Jukka-Pekka": {
+        "pts": 9,
+        "fouls": 1,
         "starting": true
       },
-      "NimiBlomster Jesper": {
-        "pts": null,
-        "fouls": null,
+      "Blomster Jesper": {
+        "pts": 16,
+        "fouls": 4,
         "starting": true
       },
-      "NimiVanjoki Anselmi": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Anselmi": {
+        "pts": 21,
+        "fouls": 0,
         "starting": true
       },
-      "NimiKasko Antti": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Antti": {
+        "pts": 15,
+        "fouls": 3,
         "starting": true
       },
-      "NimiPitkänen Lauri Tapani": {
-        "pts": null,
-        "fouls": null,
+      "Pitkänen Lauri Tapani": {
+        "pts": 2,
+        "fouls": 3,
         "starting": false
       }
     },
     "1005121": {
-      "NimiJuntunen Niko": {
-        "pts": null,
-        "fouls": null,
+      "Juntunen Niko": {
+        "pts": 11,
+        "fouls": 3,
         "starting": false
       },
-      "NimiKasko Tapio": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Tapio": {
+        "pts": 2,
+        "fouls": 0,
         "starting": false
       },
-      "NimiSirola Ilkka": {
-        "pts": null,
-        "fouls": null,
+      "Sirola Ilkka": {
+        "pts": 9,
+        "fouls": 4,
         "starting": true
       },
-      "NimiSuotamo Joonas": {
-        "pts": null,
-        "fouls": null,
+      "Suotamo Joonas": {
+        "pts": 9,
+        "fouls": 0,
         "starting": true
       },
-      "NimiVäänänen Jukka-Pekka": {
-        "pts": null,
-        "fouls": null,
+      "Väänänen Jukka-Pekka": {
+        "pts": 21,
+        "fouls": 0,
         "starting": true
       },
-      "NimiBlomster Jesper": {
-        "pts": null,
-        "fouls": null,
+      "Blomster Jesper": {
+        "pts": 32,
+        "fouls": 3,
         "starting": true
       },
-      "NimiKasko Antti": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Antti": {
+        "pts": 8,
+        "fouls": 0,
         "starting": true
       },
-      "NimiPitkänen Lauri Tapani": {
-        "pts": null,
-        "fouls": null,
+      "Pitkänen Lauri Tapani": {
+        "pts": 6,
+        "fouls": 2,
         "starting": false
       }
     },
     "1005081": {
-      "NimiJuntunen Niko": {
-        "pts": null,
-        "fouls": null,
+      "Juntunen Niko": {
+        "pts": 0,
+        "fouls": 2,
         "starting": false
       },
-      "NimiVanjoki Viljami": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Viljami": {
+        "pts": 13,
+        "fouls": 1,
         "starting": true
       },
-      "NimiKasko Tapio": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Tapio": {
+        "pts": 14,
+        "fouls": 2,
         "starting": true
       },
-      "NimiSirola Ilkka": {
-        "pts": null,
-        "fouls": null,
+      "Sirola Ilkka": {
+        "pts": 4,
+        "fouls": 1,
         "starting": false
       },
-      "NimiSuotamo Joonas": {
-        "pts": null,
-        "fouls": null,
+      "Suotamo Joonas": {
+        "pts": 15,
+        "fouls": 1,
         "starting": true
       },
-      "NimiVäänänen Jukka-Pekka": {
-        "pts": null,
-        "fouls": null,
+      "Väänänen Jukka-Pekka": {
+        "pts": 20,
+        "fouls": 0,
         "starting": true
       },
-      "NimiPitkänen Lauri Tapani": {
-        "pts": null,
-        "fouls": null,
+      "Pitkänen Lauri Tapani": {
+        "pts": 8,
+        "fouls": 3,
         "starting": true
       }
     },
     "1005078": {
-      "NimiJuntunen Niko": {
-        "pts": null,
-        "fouls": null,
+      "Juntunen Niko": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiVanjoki Viljami": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Viljami": {
+        "pts": 8,
+        "fouls": 0,
         "starting": true
       },
-      "NimiKasko Tapio": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Tapio": {
+        "pts": 0,
+        "fouls": 2,
         "starting": true
       },
-      "NimiSirola Ilkka": {
-        "pts": null,
-        "fouls": null,
+      "Sirola Ilkka": {
+        "pts": 15,
+        "fouls": 2,
         "starting": true
       },
-      "NimiSuotamo Joonas": {
-        "pts": null,
-        "fouls": null,
+      "Suotamo Joonas": {
+        "pts": 14,
+        "fouls": 0,
         "starting": false
       },
-      "NimiVäänänen Jukka-Pekka": {
-        "pts": null,
-        "fouls": null,
+      "Väänänen Jukka-Pekka": {
+        "pts": 15,
+        "fouls": 2,
         "starting": true
       },
-      "NimiKasko Antti": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Antti": {
+        "pts": 20,
+        "fouls": 1,
         "starting": true
       },
-      "NimiPitkänen Lauri Tapani": {
-        "pts": null,
-        "fouls": null,
+      "Pitkänen Lauri Tapani": {
+        "pts": 9,
+        "fouls": 0,
         "starting": false
       }
     },
     "1005072": {
-      "NimiJuntunen Niko": {
-        "pts": null,
-        "fouls": null,
+      "Juntunen Niko": {
+        "pts": 0,
+        "fouls": 1,
         "starting": false
       },
-      "NimiVanjoki Viljami": {
-        "pts": null,
-        "fouls": null,
+      "Vanjoki Viljami": {
+        "pts": 11,
+        "fouls": 3,
         "starting": true
       },
-      "NimiKasko Tapio": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Tapio": {
+        "pts": 1,
+        "fouls": 0,
         "starting": true
       },
-      "NimiSirola Ilkka": {
-        "pts": null,
-        "fouls": null,
+      "Sirola Ilkka": {
+        "pts": 0,
+        "fouls": 0,
         "starting": false
       },
-      "NimiSuotamo Joonas": {
-        "pts": null,
-        "fouls": null,
+      "Suotamo Joonas": {
+        "pts": 2,
+        "fouls": 4,
         "starting": false
       },
-      "NimiVäänänen Jukka-Pekka": {
-        "pts": null,
-        "fouls": null,
+      "Väänänen Jukka-Pekka": {
+        "pts": 24,
+        "fouls": 2,
         "starting": true
       },
-      "NimiBlomster Jesper": {
-        "pts": null,
-        "fouls": null,
+      "Blomster Jesper": {
+        "pts": 10,
+        "fouls": 3,
         "starting": true
       },
-      "NimiKasko Antti": {
-        "pts": null,
-        "fouls": null,
+      "Kasko Antti": {
+        "pts": 12,
+        "fouls": 0,
         "starting": true
       },
-      "NimiPitkänen Lauri Tapani": {
-        "pts": null,
-        "fouls": null,
+      "Pitkänen Lauri Tapani": {
+        "pts": 6,
+        "fouls": 1,
         "starting": false
       }
     }
