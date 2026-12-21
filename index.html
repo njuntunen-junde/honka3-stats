@@ -2,7 +2,7 @@
 <html lang="fi">
 <head>
 <meta charset="UTF-8">
-<title>Honka 3 – kausiyhteenveto</title>
+<title>Honka 3 · Kelohalot-50 – kausiyhteenveto</title>
 <style>
   :root{
     --bg:#0a0e1a;
@@ -27,6 +27,14 @@
     min-height:100%;
   }
   .wrap{max-width:900px;margin:0 auto;}
+  .team-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+  .team-tab{
+    font:inherit;cursor:pointer;color:var(--muted);background:var(--card);
+    border:1px solid var(--card-border);border-radius:10px;padding:10px 18px;
+    font-weight:700;font-size:14px;transition:color .15s,border-color .15s;
+  }
+  .team-tab:hover{color:var(--text);}
+  .team-tab.active{color:#cdd7ff;border-color:rgba(205,215,255,.4);background:linear-gradient(135deg, rgba(59,130,246,.18), rgba(139,92,246,.14));}
   header{
     position:relative; overflow:hidden;
     background:linear-gradient(135deg, rgba(59,130,246,.18), rgba(139,92,246,.14));
@@ -127,9 +135,15 @@
 <body>
 <div class="wrap">
 
+  <div class="team-tabs">
+    <button class="team-tab active" data-team="honka-3">Honka 3</button>
+    <button class="team-tab" data-team="kelohalot-50">Kelohalot-50</button>
+  </div>
+
+  <div class="team-panel" data-team="honka-3" style="display:block">
   <header>
     <h1>Honka 3</h1>
-    <p>Miesten III divisioona, Eteläinen alue A-lohko · Kausi 2026-2027</p>
+    <p>Miesten III divisioona Eteläinen alue · Kausi 2026-2027</p>
     <div class="standing">
       <div class="stat"><div class="num">7–3</div><div class="lbl">Voitot–Tappiot</div></div>
       <div class="stat"><div class="num">794–699</div><div class="lbl">Koripisteet</div></div>
@@ -266,7 +280,7 @@
 
   <div class="card">
     <h2>Pelaajatilastot <span style="opacity:.6;">· klikkaa saraketta sortataksesi</span></h2>
-    <table id="stats-table">
+    <table class="stats-table" id="stats-table-honka-3">
       <thead>
         <tr>
           <th class="rank-cell">#</th>
@@ -393,13 +407,286 @@
       <div class="venue">Kartanonkosken koulu, Vantaa</div>
     </div>
   </div>
+</div>
 
-  <footer>Lähde: tulospalvelu.basket.fi · Honka 3, kausi 2026-2027 · Voitto-% laskettu kunkin pelaajan pelaamista otteluista, kun kokoonpanotieto on saatavilla · Päivittyy automaattisesti pelin jälkeisenä iltana · Päivitetty 2026-12-21T08:53:48Z</footer>
+  <div class="team-panel" data-team="kelohalot-50" style="display:none">
+  <header>
+    <h1>Kelohalot-50</h1>
+    <p>Miehet 50-vuotiaat Eteläinen alue · Kausi 2026-2027</p>
+    <div class="standing">
+      <div class="stat"><div class="num">3–5</div><div class="lbl">Voitot–Tappiot</div></div>
+      <div class="stat"><div class="num">448–533</div><div class="lbl">Koripisteet</div></div>
+      <div class="stat"><div class="num">-85</div><div class="lbl">Ero</div></div>
+    </div>
+    <div class="streak" title="5 viimeisintä ottelua, vanhin vasemmalla"><span class="L">H</span><span class="L">H</span><span class="W">V</span><span class="L">H</span><span class="L">H</span></div>
+  </header>
+
+  <div class="split-row">
+    <div class="card">
+      <h2>Kotiottelut</h2>
+      <div class="splitbig">1–2</div>
+      <div class="splitsub">176–188 (3 ottelua)</div>
+    </div>
+    <div class="card">
+      <h2>Vierasottelut</h2>
+      <div class="splitbig">2–3</div>
+      <div class="splitsub">272–345 (5 ottelua)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Pelatut ottelut (8)</h2>
+    <div class="game-block">
+      <div class="game">
+        <div class="date">20.12.</div>
+        <span class="badge L">H</span>
+        <div class="teams"><span class="honka">Kelohalot-50</span> – KFUM50</div>
+        <div class="score">74–88</div>
+        <div class="loc">Honkahalli Pihlajalinna</div>
+      </div>
+      <div class="scorers"><span><span class="sc-name">Juntunen Niko</span> <span class="sc-pts">27</span></span><span><span class="sc-name">Lassila Pertti</span> <span class="sc-pts">18</span></span><span><span class="sc-name">Asanpour Arash</span> <span class="sc-pts">10</span></span></div>
+    </div>
+
+    <div class="game-block">
+      <div class="game">
+        <div class="date">2.12.</div>
+        <span class="badge L">H</span>
+        <div class="teams">VaMi A50 – <span class="honka">Kelohalot-50</span></div>
+        <div class="score">59–56</div>
+        <div class="loc">Kartanonkosken koulu</div>
+      </div>
+      <div class="scorers"><span><span class="sc-name">Ahola Jussi</span> <span class="sc-pts">26</span></span><span><span class="sc-name">Asanpour Arash</span> <span class="sc-pts">6</span></span><span><span class="sc-name">Lassila Pertti</span> <span class="sc-pts">5</span></span></div>
+    </div>
+
+    <div class="game-block">
+      <div class="game">
+        <div class="date">26.11.</div>
+        <span class="badge W">V</span>
+        <div class="teams">Fun50 – <span class="honka">Kelohalot-50</span></div>
+        <div class="score">65–77</div>
+        <div class="loc">Pähkinärinteen koulu</div>
+      </div>
+      <div class="scorers"><span><span class="sc-name">Ahola Jussi</span> <span class="sc-pts">26</span></span><span><span class="sc-name">Asanpour Arash</span> <span class="sc-pts">15</span></span><span><span class="sc-name">Juntunen Niko</span> <span class="sc-pts">13</span></span></div>
+    </div>
+
+    <div class="game-block">
+      <div class="game">
+        <div class="date">15.11.</div>
+        <span class="badge L">H</span>
+        <div class="teams"><span class="honka">Kelohalot-50</span> – Espoon Akilles</div>
+        <div class="score">40–57</div>
+        <div class="loc">Honkahalli Pihlajalinna</div>
+      </div>
+      <div class="scorers"><span><span class="sc-name">Juntunen Niko</span> <span class="sc-pts">14</span></span><span><span class="sc-name">Kemilä Tommi</span> <span class="sc-pts">8</span></span><span><span class="sc-name">Sarlund Juha</span> <span class="sc-pts">7</span></span></div>
+    </div>
+
+    <div class="game-block">
+      <div class="game">
+        <div class="date">11.11.</div>
+        <span class="badge L">H</span>
+        <div class="teams">FC PASSE – <span class="honka">Kelohalot-50</span></div>
+        <div class="score">108–36</div>
+        <div class="loc">Töölön Kisahalli</div>
+      </div>
+      <div class="scorers"><span><span class="sc-name">Ahola Jussi</span> <span class="sc-pts">15</span></span><span><span class="sc-name">Kemilä Tommi</span> <span class="sc-pts">8</span></span><span><span class="sc-name">Heiliö Markus</span> <span class="sc-pts">8</span></span></div>
+    </div>
+
+    <div class="game-block">
+      <div class="game">
+        <div class="date">23.10.</div>
+        <span class="badge L">H</span>
+        <div class="teams">Akilles – <span class="honka">Kelohalot-50</span></div>
+        <div class="score">69–38</div>
+        <div class="loc">Mainingin koulu</div>
+      </div>
+      <div class="scorers"><span><span class="sc-name">Ahola Jussi</span> <span class="sc-pts">14</span></span><span><span class="sc-name">Nevasalo Miikka</span> <span class="sc-pts">9</span></span><span><span class="sc-name">Kemilä Tommi</span> <span class="sc-pts">6</span></span></div>
+    </div>
+
+    <div class="game-block">
+      <div class="game">
+        <div class="date">18.10.</div>
+        <span class="badge W">V</span>
+        <div class="teams"><span class="honka">Kelohalot-50</span> – Seniors Club</div>
+        <div class="score">62–43</div>
+        <div class="loc">Honkahalli Pihlajalinna</div>
+      </div>
+      <div class="scorers"><span><span class="sc-name">Nevasalo Miikka</span> <span class="sc-pts">25</span></span><span><span class="sc-name">Juntunen Niko</span> <span class="sc-pts">14</span></span><span><span class="sc-name">Ahola Jussi</span> <span class="sc-pts">8</span></span></div>
+    </div>
+
+    <div class="game-block">
+      <div class="game">
+        <div class="date">30.9.</div>
+        <span class="badge W">V</span>
+        <div class="teams">RU50 – <span class="honka">Kelohalot-50</span></div>
+        <div class="score">44–65</div>
+        <div class="loc">Koivukylän koulu</div>
+      </div>
+      <div class="scorers"><span><span class="sc-name">Ahola Jussi</span> <span class="sc-pts">12</span></span><span><span class="sc-name">Juntunen Niko</span> <span class="sc-pts">9</span></span><span><span class="sc-name">Nieminen Mikko</span> <span class="sc-pts">9</span></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Pelaajatilastot <span style="opacity:.6;">· klikkaa saraketta sortataksesi</span></h2>
+    <table class="stats-table" id="stats-table-kelohalot-50">
+      <thead>
+        <tr>
+          <th class="rank-cell">#</th>
+          <th class="sortable" data-key="name" data-type="str">Pelaaja<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="gp" data-type="num">Ott.<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="pts" data-type="num">Pist.<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell active" data-key="ppg" data-type="num" data-dir="desc">Piste-ka<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="high" data-type="num">Game-high<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="fouls" data-type="num">Virheet<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="fpg" data-type="num">Virhe-ka<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="starts" data-type="num">Aloitusviisikko-%<span class="arrow">▲▼</span></th>
+          <th class="sortable num-cell" data-key="wp" data-type="num">Voitto-%<span class="arrow">▲▼</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-name="Ahola Jussi" data-gp="5" data-pts="86" data-ppg="17.2" data-high="26" data-fouls="11" data-fpg="2.2" data-starts="83.3" data-wp="50.0">
+          <td class="rank-cell"></td>
+          <td class="player-name">Ahola Jussi</td>
+          <td class="num-cell">5</td><td class="num-cell">86</td><td class="num-cell ppg-cell">17.2</td>
+          <td class="num-cell">26</td>
+          <td class="num-cell">11</td><td class="num-cell">2.2</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:83.3%"></div></div><span class="wp-val">83.3%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:50.0%"></div></div><span class="wp-val">50.0%</span></div></td>
+        </tr>
+        <tr data-name="Nevasalo Miikka" data-gp="2" data-pts="34" data-ppg="17.0" data-high="25" data-fouls="6" data-fpg="3.0" data-starts="100.0" data-wp="50.0">
+          <td class="rank-cell"></td>
+          <td class="player-name">Nevasalo Miikka</td>
+          <td class="num-cell">2</td><td class="num-cell">34</td><td class="num-cell ppg-cell">17.0</td>
+          <td class="num-cell">25</td>
+          <td class="num-cell">6</td><td class="num-cell">3.0</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:100.0%"></div></div><span class="wp-val">100.0%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:50.0%"></div></div><span class="wp-val">50.0%</span></div></td>
+        </tr>
+        <tr data-name="Juntunen Niko" data-gp="6" data-pts="67" data-ppg="11.2" data-high="27" data-fouls="12" data-fpg="2.0" data-starts="100.0" data-wp="37.5">
+          <td class="rank-cell"></td>
+          <td class="player-name">Juntunen Niko</td>
+          <td class="num-cell">6</td><td class="num-cell">67</td><td class="num-cell ppg-cell">11.2</td>
+          <td class="num-cell">27</td>
+          <td class="num-cell">12</td><td class="num-cell">2.0</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:100.0%"></div></div><span class="wp-val">100.0%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:37.5%"></div></div><span class="wp-val">37.5%</span></div></td>
+        </tr>
+        <tr data-name="Lassila Pertti" data-gp="5" data-pts="40" data-ppg="8.0" data-high="18" data-fouls="8" data-fpg="1.6" data-starts="80.0" data-wp="40.0">
+          <td class="rank-cell"></td>
+          <td class="player-name">Lassila Pertti</td>
+          <td class="num-cell">5</td><td class="num-cell">40</td><td class="num-cell ppg-cell">8.0</td>
+          <td class="num-cell">18</td>
+          <td class="num-cell">8</td><td class="num-cell">1.6</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:80.0%"></div></div><span class="wp-val">80.0%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:40.0%"></div></div><span class="wp-val">40.0%</span></div></td>
+        </tr>
+        <tr data-name="Asanpour Arash" data-gp="6" data-pts="39" data-ppg="6.5" data-high="15" data-fouls="12" data-fpg="2.0" data-starts="12.5" data-wp="37.5">
+          <td class="rank-cell"></td>
+          <td class="player-name">Asanpour Arash</td>
+          <td class="num-cell">6</td><td class="num-cell">39</td><td class="num-cell ppg-cell">6.5</td>
+          <td class="num-cell">15</td>
+          <td class="num-cell">12</td><td class="num-cell">2.0</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:12.5%"></div></div><span class="wp-val">12.5%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:37.5%"></div></div><span class="wp-val">37.5%</span></div></td>
+        </tr>
+        <tr data-name="Nieminen Mikko" data-gp="5" data-pts="30" data-ppg="6.0" data-high="10" data-fouls="10" data-fpg="2.0" data-starts="100.0" data-wp="50.0">
+          <td class="rank-cell"></td>
+          <td class="player-name">Nieminen Mikko</td>
+          <td class="num-cell">5</td><td class="num-cell">30</td><td class="num-cell ppg-cell">6.0</td>
+          <td class="num-cell">10</td>
+          <td class="num-cell">10</td><td class="num-cell">2.0</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:100.0%"></div></div><span class="wp-val">100.0%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:50.0%"></div></div><span class="wp-val">50.0%</span></div></td>
+        </tr>
+        <tr data-name="Ristaniemi Juhani" data-gp="1" data-pts="6" data-ppg="6.0" data-high="6" data-fouls="1" data-fpg="1.0" data-starts="0.0" data-wp="100.0">
+          <td class="rank-cell"></td>
+          <td class="player-name">Ristaniemi Juhani</td>
+          <td class="num-cell">1</td><td class="num-cell">6</td><td class="num-cell ppg-cell">6.0</td>
+          <td class="num-cell">6</td>
+          <td class="num-cell">1</td><td class="num-cell">1.0</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:0.0%"></div></div><span class="wp-val">0.0%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:100.0%"></div></div><span class="wp-val">100.0%</span></div></td>
+        </tr>
+        <tr data-name="Kemilä Tommi" data-gp="6" data-pts="28" data-ppg="4.7" data-high="8" data-fouls="20" data-fpg="3.3" data-starts="87.5" data-wp="37.5">
+          <td class="rank-cell"></td>
+          <td class="player-name">Kemilä Tommi</td>
+          <td class="num-cell">6</td><td class="num-cell">28</td><td class="num-cell ppg-cell">4.7</td>
+          <td class="num-cell">8</td>
+          <td class="num-cell">20</td><td class="num-cell">3.3</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:87.5%"></div></div><span class="wp-val">87.5%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:37.5%"></div></div><span class="wp-val">37.5%</span></div></td>
+        </tr>
+        <tr data-name="Nieminen Henrik" data-gp="3" data-pts="9" data-ppg="3.0" data-high="6" data-fouls="3" data-fpg="1.0" data-starts="0.0" data-wp="0.0">
+          <td class="rank-cell"></td>
+          <td class="player-name">Nieminen Henrik</td>
+          <td class="num-cell">3</td><td class="num-cell">9</td><td class="num-cell ppg-cell">3.0</td>
+          <td class="num-cell">6</td>
+          <td class="num-cell">3</td><td class="num-cell">1.0</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:0.0%"></div></div><span class="wp-val">0.0%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:0.0%"></div></div><span class="wp-val">0.0%</span></div></td>
+        </tr>
+        <tr data-name="Sarlund Juha" data-gp="6" data-pts="13" data-ppg="2.2" data-high="7" data-fouls="7" data-fpg="1.2" data-starts="28.6" data-wp="42.9">
+          <td class="rank-cell"></td>
+          <td class="player-name">Sarlund Juha</td>
+          <td class="num-cell">6</td><td class="num-cell">13</td><td class="num-cell ppg-cell">2.2</td>
+          <td class="num-cell">7</td>
+          <td class="num-cell">7</td><td class="num-cell">1.2</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:28.6%"></div></div><span class="wp-val">28.6%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:42.9%"></div></div><span class="wp-val">42.9%</span></div></td>
+        </tr>
+        <tr data-name="Heiliö Markus" data-gp="3" data-pts="6" data-ppg="2.0" data-high="8" data-fouls="5" data-fpg="1.7" data-starts="0.0" data-wp="40.0">
+          <td class="rank-cell"></td>
+          <td class="player-name">Heiliö Markus</td>
+          <td class="num-cell">3</td><td class="num-cell">6</td><td class="num-cell ppg-cell">2.0</td>
+          <td class="num-cell">8</td>
+          <td class="num-cell">5</td><td class="num-cell">1.7</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:0.0%"></div></div><span class="wp-val">0.0%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:40.0%"></div></div><span class="wp-val">40.0%</span></div></td>
+        </tr>
+        <tr data-name="Radun Igor" data-gp="6" data-pts="11" data-ppg="1.8" data-high="5" data-fouls="4" data-fpg="0.7" data-starts="50.0" data-wp="37.5">
+          <td class="rank-cell"></td>
+          <td class="player-name">Radun Igor</td>
+          <td class="num-cell">6</td><td class="num-cell">11</td><td class="num-cell ppg-cell">1.8</td>
+          <td class="num-cell">5</td>
+          <td class="num-cell">4</td><td class="num-cell">0.7</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:50.0%"></div></div><span class="wp-val">50.0%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:37.5%"></div></div><span class="wp-val">37.5%</span></div></td>
+        </tr>
+        <tr data-name="Rosvall Matti" data-gp="2" data-pts="3" data-ppg="1.5" data-high="3" data-fouls="4" data-fpg="2.0" data-starts="33.3" data-wp="0.0">
+          <td class="rank-cell"></td>
+          <td class="player-name">Rosvall Matti</td>
+          <td class="num-cell">2</td><td class="num-cell">3</td><td class="num-cell ppg-cell">1.5</td>
+          <td class="num-cell">3</td>
+          <td class="num-cell">4</td><td class="num-cell">2.0</td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:33.3%"></div></div><span class="wp-val">33.3%</span></div></td>
+          <td class="num-cell"><div class="wp-bar-wrap"><div class="wp-track"><div class="wp-fill" style="width:0.0%"></div></div><span class="wp-val">0.0%</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Seuraavat ottelut</h2>
+    <p style="color:var(--muted);">Ei tulevia otteluita tiedossa.</p>
+  </div>
+</div>
+
+  <footer>Lähde: tulospalvelu.basket.fi · Honka 3 · Kelohalot-50, kausi 2026-2027 · Voitto-% laskettu kunkin pelaajan pelaamista otteluista, kun kokoonpanotieto on saatavilla · Päivittyy automaattisesti pelin jälkeisenä iltana · Päivitetty 2026-12-21T09:17:54Z</footer>
 </div>
 
 <script>
 (function(){
-  var table = document.getElementById('stats-table');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.team-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.team-panel'));
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var target = tab.getAttribute('data-team');
+      tabs.forEach(function(t){ t.classList.toggle('active', t === tab); });
+      panels.forEach(function(p){ p.style.display = (p.getAttribute('data-team') === target) ? 'block' : 'none'; });
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('table.stats-table')).forEach(function(table){
   var tbody = table.querySelector('tbody');
   var ths = Array.prototype.slice.call(table.querySelectorAll('th.sortable'));
 
@@ -441,6 +728,7 @@
   });
 
   renumber();
+  });
 })();
 </script>
 </body>
