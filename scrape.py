@@ -175,6 +175,17 @@ def scrape_players_dom(page, url):
 
 
 LINEUPS_DOM_JS = """(teamTitle) => {
+    // Vuetify's v-data-table wraps every cell's text in two sub-divs even
+    // at desktop widths: .v-data-table__td-title (a hidden header label,
+    // e.g. "Nimi") and .v-data-table__td-value (the actual row value).
+    // Reading a cell's whole textContent silently concatenates both (e.g.
+    // "NimiJuntunen Niko" instead of "Juntunen Niko", with numeric cells
+    // like "P0" failing to parseInt at all) - read the value sub-div only,
+    // falling back to the raw cell text if that structure isn't there.
+    const cellValue = (cell) => {
+        const v = cell.querySelector('.v-data-table__td-value');
+        return (v ? v.textContent : cell.textContent).trim();
+    };
     const lists = document.querySelectorAll('.playerlist');
     for (const list of lists) {
         const teamName = (list.querySelector('.teamname') || {}).textContent;
@@ -188,10 +199,10 @@ LINEUPS_DOM_JS = """(teamTitle) => {
             const nameCell = cells[1];
             const ptsCell = cells[2];
             const foulsCell = cells[3];
-            let name = nameCell.textContent.trim();
+            let name = cellValue(nameCell);
             name = name.replace(/\\s*\\|\\s*C\\s*$/, '');
-            const pts = parseInt(ptsCell.textContent.trim(), 10);
-            const fouls = parseInt(foulsCell.textContent.trim(), 10);
+            const pts = parseInt(cellValue(ptsCell), 10);
+            const fouls = parseInt(cellValue(foulsCell), 10);
             out.push({
                 name: name,
                 pts: isNaN(pts) ? null : pts,
