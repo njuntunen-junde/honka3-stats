@@ -28,6 +28,7 @@ OUT = Path(__file__).parent / "data.json"
 TEAMS = [
     {"id": "815", "title": "Honka 3"},
     {"id": "4739249", "title": "Kelohalot-50"},
+    {"id": "5751364", "title": "Kelohalot 65"},
 ]
 
 WEEKDAY_DATE_RE = re.compile(r"^(ma|ti|ke|to|pe|la|su)\s+(\d{1,2}\.\d{1,2}\.)$")
