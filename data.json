@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-21T10:02:56Z",
+  "generated_at": "2026-12-21T10:10:23Z",
   "season": "2026-2027",
   "teams": [
     {
       "title": "Honka 3",
-      "display": "Honka 3",
+      "display": "Honka-3",
       "subtitle": "Miesten III divisioona Eteläinen alue",
       "season_totals": {
         "Juntunen Niko": {
@@ -679,6 +679,117 @@
       }
     },
     {
+      "title": "Kelohalot-35",
+      "display": "Kelohalot-35",
+      "subtitle": "Miehet 35-vuotiaat",
+      "season_totals": {
+        "Järvinen Jouko": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Kulha Tuukka": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Wilson Jamar": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Kauhanen Antto": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Vertio Panu": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Vanjoki Viljami": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Kasko Tapio": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Svärd Toni": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Koivisto Antti": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Sirola Ilkka": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Suotamo Joonas": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Eliasson Aaro": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Väänänen Jukka-Pekka": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Blomster Jesper": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Vanjoki Anselmi": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Hertsa Niko": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Laitinen Tero": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Nylund Mikael": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Kasko Antti": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Sivén Nico": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        }
+      },
+      "played": [],
+      "upcoming": [],
+      "match_ids": [],
+      "boxscores": {}
+    },
+    {
       "title": "Kelohalot-50",
       "display": "Kelohalot-50",
       "subtitle": "Miehet 50-vuotiaat Eteläinen alue",
@@ -1319,7 +1430,7 @@
     },
     {
       "title": "Kelohalot 65",
-      "display": "Kelohalot 65",
+      "display": "Kelohalot-65",
       "subtitle": "Miehet 65-vuotiaat",
       "season_totals": {
         "Suhonen Timo": {
@@ -1588,7 +1699,7 @@
     },
     {
       "title": "Kelohalot70",
-      "display": "Kelohalot70",
+      "display": "Kelohalot-70",
       "subtitle": "Miehet 70-vuotiaat",
       "season_totals": {
         "Alkara Hassan": {
