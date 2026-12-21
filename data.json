@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T10:19:46Z",
+  "generated_at": "2026-12-21T10:25:55Z",
   "season": "2026-2027",
   "teams": [
     {
@@ -748,7 +748,153 @@
             "starting": false
           }
         }
-      }
+      },
+      "standings": [
+        {
+          "rank": "1",
+          "team": "LePy",
+          "played": "11",
+          "wins": "8",
+          "losses": "3",
+          "scores": "963–755",
+          "points": "16",
+          "last5": "VVHHV",
+          "nextHome": true,
+          "nextOpp": "BC Hukat"
+        },
+        {
+          "rank": "2",
+          "team": "BC Hukat",
+          "played": "11",
+          "wins": "8",
+          "losses": "3",
+          "scores": "941–810",
+          "points": "16",
+          "last5": "VVVVV",
+          "nextHome": false,
+          "nextOpp": "LePy"
+        },
+        {
+          "rank": "3",
+          "team": "HypoII",
+          "played": "11",
+          "wins": "8",
+          "losses": "3",
+          "scores": "885–807",
+          "points": "16",
+          "last5": "VVHVV",
+          "nextHome": false,
+          "nextOpp": "Dynamo"
+        },
+        {
+          "rank": "4",
+          "team": "Honka 3",
+          "played": "11",
+          "wins": "7",
+          "losses": "4",
+          "scores": "794–739",
+          "points": "14",
+          "last5": "VHHVV",
+          "nextHome": false,
+          "nextOpp": "HypoII"
+        },
+        {
+          "rank": "5",
+          "team": "HNMKY Akatemia",
+          "played": "11",
+          "wins": "7",
+          "losses": "4",
+          "scores": "969–901",
+          "points": "14",
+          "last5": "VVHVH",
+          "nextHome": false,
+          "nextOpp": "FC Passe"
+        },
+        {
+          "rank": "6",
+          "team": "Dynamo",
+          "played": "11",
+          "wins": "7",
+          "losses": "4",
+          "scores": "812–813",
+          "points": "14",
+          "last5": "HVVVH",
+          "nextHome": true,
+          "nextOpp": "HypoII"
+        },
+        {
+          "rank": "7",
+          "team": "Ming Dynasty",
+          "played": "11",
+          "wins": "6",
+          "losses": "5",
+          "scores": "740–750",
+          "points": "12",
+          "last5": "VHVVH",
+          "nextHome": false,
+          "nextOpp": "HNMKY Panthers"
+        },
+        {
+          "rank": "8",
+          "team": "Seniors",
+          "played": "11",
+          "wins": "4",
+          "losses": "7",
+          "scores": "800–787",
+          "points": "8",
+          "last5": "HHHVV",
+          "nextHome": false,
+          "nextOpp": "Sykki Hunks"
+        },
+        {
+          "rank": "9",
+          "team": "Aalto Buckets",
+          "played": "11",
+          "wins": "4",
+          "losses": "7",
+          "scores": "788–797",
+          "points": "8",
+          "last5": "HHHHH",
+          "nextHome": false,
+          "nextOpp": "LoU Basket"
+        },
+        {
+          "rank": "10",
+          "team": "ToPoLa Top Gun",
+          "played": "11",
+          "wins": "4",
+          "losses": "7",
+          "scores": "791–913",
+          "points": "8",
+          "last5": "VVVHH",
+          "nextHome": true,
+          "nextOpp": "Ravens 2.0"
+        },
+        {
+          "rank": "11",
+          "team": "WB Legends",
+          "played": "11",
+          "wins": "3",
+          "losses": "8",
+          "scores": "753–816",
+          "points": "6",
+          "last5": "VHHVH",
+          "nextHome": true,
+          "nextOpp": "Kruununhaka Seamen"
+        },
+        {
+          "rank": "12",
+          "team": "MuKi III",
+          "played": "11",
+          "wins": "0",
+          "losses": "11",
+          "scores": "713–1061",
+          "points": "0",
+          "last5": "HHHHH",
+          "nextHome": null,
+          "nextOpp": ""
+        }
+      ]
     },
     {
       "title": "Kelohalot-35",
@@ -896,7 +1042,45 @@
         }
       ],
       "match_ids": [],
-      "boxscores": {}
+      "boxscores": {},
+      "standings": [
+        {
+          "rank": "1",
+          "team": "Aalto-Basket",
+          "played": "0",
+          "wins": "0",
+          "losses": "0",
+          "scores": "0–0",
+          "points": "0",
+          "last5": "",
+          "nextHome": false,
+          "nextOpp": "BC Nokia/ BC Lepi"
+        },
+        {
+          "rank": "2",
+          "team": "BC Nokia/ BC Lepi",
+          "played": "0",
+          "wins": "0",
+          "losses": "0",
+          "scores": "0–0",
+          "points": "0",
+          "last5": "",
+          "nextHome": false,
+          "nextOpp": "Kelohalot-35"
+        },
+        {
+          "rank": "3",
+          "team": "Kelohalot-35",
+          "played": "0",
+          "wins": "0",
+          "losses": "0",
+          "scores": "0–0",
+          "points": "0",
+          "last5": "",
+          "nextHome": true,
+          "nextOpp": "BC Nokia/ BC Lepi"
+        }
+      ]
     },
     {
       "title": "Kelohalot-50",
@@ -1626,7 +1810,105 @@
             "starting": false
           }
         }
-      }
+      },
+      "standings": [
+        {
+          "rank": "1",
+          "team": "KFUM50",
+          "played": "6",
+          "wins": "6",
+          "losses": "0",
+          "scores": "459–348",
+          "points": "12",
+          "last5": "VVVVV",
+          "nextHome": true,
+          "nextOpp": "VaMi A50"
+        },
+        {
+          "rank": "2",
+          "team": "Akilles",
+          "played": "6",
+          "wins": "5",
+          "losses": "1",
+          "scores": "400–327",
+          "points": "10",
+          "last5": "VHVVV",
+          "nextHome": true,
+          "nextOpp": "Ykköskori"
+        },
+        {
+          "rank": "3",
+          "team": "VaMi A50",
+          "played": "5",
+          "wins": "3",
+          "losses": "2",
+          "scores": "308–278",
+          "points": "6",
+          "last5": "HVVVH",
+          "nextHome": false,
+          "nextOpp": "KFUM50"
+        },
+        {
+          "rank": "4",
+          "team": "Kelohalot-50",
+          "played": "6",
+          "wins": "3",
+          "losses": "3",
+          "scores": "372–368",
+          "points": "6",
+          "last5": "VHVHH",
+          "nextHome": true,
+          "nextOpp": "RU50"
+        },
+        {
+          "rank": "5",
+          "team": "Fun50",
+          "played": "6",
+          "wins": "2",
+          "losses": "4",
+          "scores": "380–428",
+          "points": "4",
+          "last5": "HHHHV",
+          "nextHome": true,
+          "nextOpp": "Seniors Club"
+        },
+        {
+          "rank": "6",
+          "team": "Seniors Club",
+          "played": "5",
+          "wins": "1",
+          "losses": "4",
+          "scores": "240–299",
+          "points": "2",
+          "last5": "HHHVH",
+          "nextHome": false,
+          "nextOpp": "Fun50"
+        },
+        {
+          "rank": "7",
+          "team": "Ykköskori",
+          "played": "0",
+          "wins": "0",
+          "losses": "0",
+          "scores": "0–0",
+          "points": "0",
+          "last5": "",
+          "nextHome": false,
+          "nextOpp": "Akilles"
+        },
+        {
+          "rank": "8",
+          "team": "RU50",
+          "played": "6",
+          "wins": "0",
+          "losses": "6",
+          "scores": "267–378",
+          "points": "0",
+          "last5": "HHHHH",
+          "nextHome": false,
+          "nextOpp": "Kelohalot-50"
+        }
+      ]
     },
     {
       "title": "Kelohalot 65",
@@ -1941,7 +2223,69 @@
             "starting": true
           }
         }
-      }
+      },
+      "standings": [
+        {
+          "rank": "1",
+          "team": "Kisis",
+          "played": "4",
+          "wins": "3",
+          "losses": "1",
+          "scores": "205–151",
+          "points": "6",
+          "last5": "HVVV",
+          "nextHome": true,
+          "nextOpp": "WaPa"
+        },
+        {
+          "rank": "2",
+          "team": "WaPa",
+          "played": "2",
+          "wins": "2",
+          "losses": "0",
+          "scores": "99–81",
+          "points": "4",
+          "last5": "VV",
+          "nextHome": true,
+          "nextOpp": "KFUM-65"
+        },
+        {
+          "rank": "3",
+          "team": "Torpan Pojat",
+          "played": "2",
+          "wins": "1",
+          "losses": "1",
+          "scores": "75–93",
+          "points": "2",
+          "last5": "HV",
+          "nextHome": true,
+          "nextOpp": "Kelohalot 65"
+        },
+        {
+          "rank": "4",
+          "team": "KFUM-65",
+          "played": "3",
+          "wins": "1",
+          "losses": "2",
+          "scores": "114–123",
+          "points": "2",
+          "last5": "VHH",
+          "nextHome": false,
+          "nextOpp": "WaPa"
+        },
+        {
+          "rank": "5",
+          "team": "Kelohalot 65",
+          "played": "3",
+          "wins": "0",
+          "losses": "3",
+          "scores": "110–155",
+          "points": "0",
+          "last5": "HHH",
+          "nextHome": false,
+          "nextOpp": "Torpan Pojat"
+        }
+      ]
     },
     {
       "title": "Kelohalot70",
@@ -2064,7 +2408,45 @@
         }
       ],
       "match_ids": [],
-      "boxscores": {}
+      "boxscores": {},
+      "standings": [
+        {
+          "rank": "1",
+          "team": "Kisis",
+          "played": "1",
+          "wins": "1",
+          "losses": "0",
+          "scores": "56–38",
+          "points": "2",
+          "last5": "V",
+          "nextHome": true,
+          "nextOpp": "Kelohalot70"
+        },
+        {
+          "rank": "2",
+          "team": "Kelohalot70",
+          "played": "0",
+          "wins": "0",
+          "losses": "0",
+          "scores": "0–0",
+          "points": "0",
+          "last5": "",
+          "nextHome": false,
+          "nextOpp": "KFUM"
+        },
+        {
+          "rank": "3",
+          "team": "KFUM",
+          "played": "1",
+          "wins": "0",
+          "losses": "1",
+          "scores": "38–56",
+          "points": "0",
+          "last5": "H",
+          "nextHome": true,
+          "nextOpp": "Kelohalot70"
+        }
+      ]
     },
     {
       "title": "Honka",
@@ -2211,7 +2593,45 @@
             "starting": false
           }
         }
-      }
+      },
+      "standings": [
+        {
+          "rank": "1",
+          "team": "Honka",
+          "played": "1",
+          "wins": "1",
+          "losses": "0",
+          "scores": "42–36",
+          "points": "2",
+          "last5": "V",
+          "nextHome": true,
+          "nextOpp": "Kisis"
+        },
+        {
+          "rank": "2",
+          "team": "Kisis",
+          "played": "1",
+          "wins": "1",
+          "losses": "0",
+          "scores": "38–32",
+          "points": "2",
+          "last5": "V",
+          "nextHome": false,
+          "nextOpp": "Honka"
+        },
+        {
+          "rank": "3",
+          "team": "TMP",
+          "played": "2",
+          "wins": "0",
+          "losses": "2",
+          "scores": "68–80",
+          "points": "0",
+          "last5": "HH",
+          "nextHome": false,
+          "nextOpp": "Honka"
+        }
+      ]
     }
   ]
 }
