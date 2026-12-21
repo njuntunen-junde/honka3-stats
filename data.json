@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T10:10:23Z",
+  "generated_at": "2026-12-21T10:19:46Z",
   "season": "2026-2027",
   "teams": [
     {
@@ -251,6 +251,78 @@
           "notes": [
             "Ottelu siirtyy"
           ]
+        },
+        {
+          "weekday": "to",
+          "date": "21.1.27",
+          "time": "20:45",
+          "venue": "Martinhalli, Hyvinkää",
+          "teamA": "HypoII",
+          "teamB": "Honka 3",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "24.1.27",
+          "time": "19:10",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Honka 3",
+          "teamB": "Venom",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "31.1.27",
+          "time": "20:40",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Honka 3",
+          "teamB": "HNMKY Akatemia",
+          "notes": []
+        },
+        {
+          "weekday": "ke",
+          "date": "3.2.27",
+          "time": "17:30",
+          "venue": "Helsingin Urheilutalo, Helsinki",
+          "teamA": "Kisis ry",
+          "teamB": "Honka 3",
+          "notes": []
+        },
+        {
+          "weekday": "ke",
+          "date": "3.3.27",
+          "time": "18:45",
+          "venue": "SYK, Helsinki",
+          "teamA": "Dynamo",
+          "teamB": "Honka 3",
+          "notes": []
+        },
+        {
+          "weekday": "la",
+          "date": "13.3.27",
+          "time": "13:00",
+          "venue": "Tapiolan Liikuntahalli, Espoo",
+          "teamA": "Malibu",
+          "teamB": "Honka 3",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "14.3.27",
+          "time": "20:40",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Honka 3",
+          "teamB": "PakVi/Team Clout",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "4.4.27",
+          "time": "14:00",
+          "venue": "Karakallion koulu, Espoo",
+          "teamA": "LePy",
+          "teamB": "Honka 3",
+          "notes": []
         }
       ],
       "match_ids": [
@@ -785,7 +857,44 @@
         }
       },
       "played": [],
-      "upcoming": [],
+      "upcoming": [
+        {
+          "weekday": "su",
+          "date": "17.1.27",
+          "time": "19:10",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot-35",
+          "teamB": "BC Nokia/ BC Lepi",
+          "notes": []
+        },
+        {
+          "weekday": "la",
+          "date": "30.1.27",
+          "time": "16:30",
+          "venue": "Opinmäen Liikuntahalli, Espoo",
+          "teamA": "Aalto-Basket",
+          "teamB": "Kelohalot-35",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "14.2.27",
+          "time": "20:40",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot-35",
+          "teamB": "Aalto-Basket",
+          "notes": []
+        },
+        {
+          "weekday": "to",
+          "date": "11.3.27",
+          "time": "20:20",
+          "venue": "AGCO Power Arena 1, Nokia",
+          "teamA": "BC Nokia/ BC Lepi",
+          "teamB": "Kelohalot-35",
+          "notes": []
+        }
+      ],
       "match_ids": [],
       "boxscores": {}
     },
@@ -1043,7 +1152,98 @@
           "attendance": 10
         }
       ],
-      "upcoming": [],
+      "upcoming": [
+        {
+          "weekday": "la",
+          "date": "9.1.27",
+          "time": "17:00",
+          "venue": "Martinlaakson koulu, Vantaa",
+          "teamA": "VaMi50",
+          "teamB": "Kelohalot-50",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "24.1.27",
+          "time": "20:40",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot-50",
+          "teamB": "RU50",
+          "notes": []
+        },
+        {
+          "weekday": "to",
+          "date": "28.1.27",
+          "time": "20:40",
+          "venue": "Botby grundskola, Helsinki",
+          "teamA": "Seniors Club",
+          "teamB": "Kelohalot-50",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "7.2.27",
+          "time": "19:10",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot-50",
+          "teamB": "FC PASSE",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "21.2.27",
+          "time": "20:40",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot-50",
+          "teamB": "Akilles",
+          "notes": []
+        },
+        {
+          "weekday": "pe",
+          "date": "12.3.27",
+          "time": "20:00",
+          "venue": "Mainingin koulu, Espoo",
+          "teamA": "Espoon Akilles",
+          "teamB": "Kelohalot-50",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "21.3.27",
+          "time": "19:10",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot-50",
+          "teamB": "Fun50",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "4.4.27",
+          "time": "19:10",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot-50",
+          "teamB": "VaMi A50",
+          "notes": []
+        },
+        {
+          "weekday": "ti",
+          "date": "6.4.27",
+          "time": "20:20",
+          "venue": "Pirkkolahalli, Helsinki",
+          "teamA": "KFUM50",
+          "teamB": "Kelohalot-50",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "11.4.27",
+          "time": "20:40",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot-50",
+          "teamB": "VaMi50",
+          "notes": []
+        }
+      ],
       "match_ids": [
         "1015770",
         "1015766",
@@ -1567,7 +1767,53 @@
           "attendance": 4
         }
       ],
-      "upcoming": [],
+      "upcoming": [
+        {
+          "weekday": "ke",
+          "date": "13.1.27",
+          "time": "19:45",
+          "venue": "Munkkiniemen Yhteiskoulu, Helsinki",
+          "teamA": "Torpan Pojat",
+          "teamB": "Kelohalot 65",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "31.1.27",
+          "time": "18:10",
+          "venue": "Vartiokylän yläaste, Helsinki",
+          "teamA": "WaPa",
+          "teamB": "Kelohalot 65",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "14.2.27",
+          "time": "19:10",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot 65",
+          "teamB": "KFUM-65",
+          "notes": []
+        },
+        {
+          "weekday": "ma",
+          "date": "1.3.27",
+          "time": "13:30",
+          "venue": "Helsingin Urheilutalo, Helsinki",
+          "teamA": "Kisis",
+          "teamB": "Kelohalot 65",
+          "notes": []
+        },
+        {
+          "weekday": "su",
+          "date": "11.4.27",
+          "time": "19:10",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot 65",
+          "teamB": "Torpan Pojat",
+          "notes": []
+        }
+      ],
       "match_ids": [
         "1020333",
         "1020330",
@@ -1779,7 +2025,44 @@
         }
       },
       "played": [],
-      "upcoming": [],
+      "upcoming": [
+        {
+          "weekday": "ma",
+          "date": "18.1.27",
+          "time": "12:15",
+          "venue": "Pirkkolan palloiluhalli, Helsinki",
+          "teamA": "KFUM",
+          "teamB": "Kelohalot70",
+          "notes": []
+        },
+        {
+          "weekday": "ma",
+          "date": "8.2.27",
+          "time": "13:30",
+          "venue": "Helsingin Urheilutalo, Helsinki",
+          "teamA": "Kisis",
+          "teamB": "Kelohalot70",
+          "notes": []
+        },
+        {
+          "weekday": "ke",
+          "date": "24.3.27",
+          "time": "13:15",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot70",
+          "teamB": "KFUM",
+          "notes": []
+        },
+        {
+          "weekday": "ti",
+          "date": "6.4.27",
+          "time": "13:15",
+          "venue": "Honkahalli 1, Espoo",
+          "teamA": "Kelohalot70",
+          "teamB": "Kisis",
+          "notes": []
+        }
+      ],
       "match_ids": [],
       "boxscores": {}
     },
@@ -1853,7 +2136,35 @@
           "attendance": 10
         }
       ],
-      "upcoming": [],
+      "upcoming": [
+        {
+          "weekday": "ma",
+          "date": "11.1.27",
+          "time": "13:10",
+          "venue": "Tapiolan Liikuntahalli, Espoo",
+          "teamA": "Honka",
+          "teamB": "Kisis",
+          "notes": []
+        },
+        {
+          "weekday": "ma",
+          "date": "15.2.27",
+          "time": "13:10",
+          "venue": "Tapiolan Liikuntahalli, Espoo",
+          "teamA": "Honka",
+          "teamB": "TMP",
+          "notes": []
+        },
+        {
+          "weekday": "ma",
+          "date": "15.3.27",
+          "time": "13:30",
+          "venue": "Helsingin Urheilutalo, Helsinki",
+          "teamA": "Kisis",
+          "teamB": "Honka",
+          "notes": []
+        }
+      ],
       "match_ids": [
         "1020071"
       ],
