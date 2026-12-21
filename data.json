@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T09:17:54Z",
+  "generated_at": "2026-12-21T09:34:09Z",
   "season": "2026-2027",
   "teams": [
     {
@@ -1311,6 +1311,274 @@
             "pts": 12,
             "fouls": 1,
             "starting": false
+          }
+        }
+      }
+    },
+    {
+      "title": "Kelohalot 65",
+      "subtitle": "Miehet 65-vuotiaat",
+      "season_totals": {
+        "Suhonen Timo": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Heinonen Olli": {
+          "games": 3,
+          "points": 3,
+          "fouls": 7
+        },
+        "Kallio Jukka": {
+          "games": 2,
+          "points": 2,
+          "fouls": 0
+        },
+        "Herold Ben": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Mustonen Eero": {
+          "games": 3,
+          "points": 13,
+          "fouls": 2
+        },
+        "Vanjoki Anssi": {
+          "games": 1,
+          "points": 10,
+          "fouls": 3
+        },
+        "Lindholm Asser": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Väljä Tapani": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Herold Roy": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Herrala Juhani": {
+          "games": 3,
+          "points": 21,
+          "fouls": 2
+        },
+        "Kaario Kari": {
+          "games": 1,
+          "points": 20,
+          "fouls": 0
+        },
+        "Herold Kim": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Seppänen Harri": {
+          "games": 2,
+          "points": 18,
+          "fouls": 5
+        },
+        "Rekonen Seppo": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Alkara Hassan": {
+          "games": 0,
+          "points": 0,
+          "fouls": null
+        },
+        "Tykkyläinen Pekka": {
+          "games": 2,
+          "points": 2,
+          "fouls": 2
+        },
+        "Kostama Jari": {
+          "games": 2,
+          "points": 0,
+          "fouls": 1
+        },
+        "Luhtanen Vesa": {
+          "games": 2,
+          "points": 18,
+          "fouls": 1
+        },
+        "Rautila Mika": {
+          "games": 2,
+          "points": 3,
+          "fouls": 3
+        }
+      },
+      "played": [
+        {
+          "weekday": "su",
+          "date": "13.12.",
+          "time": "19:10",
+          "competition": "Miehet 65-vuotiaat",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot 65",
+          "scoreA": 35,
+          "scoreB": 58,
+          "teamB": "Kisis",
+          "attendance": 12
+        },
+        {
+          "weekday": "la",
+          "date": "7.11.",
+          "time": "14:10",
+          "competition": "Miehet 65-vuotiaat",
+          "venue": "Mäkelänrinteen Uintikeskus, Helsinki",
+          "teamA": "KFUM-65",
+          "scoreA": 41,
+          "scoreB": 31,
+          "teamB": "Kelohalot 65",
+          "attendance": 1
+        },
+        {
+          "weekday": "su",
+          "date": "1.11.",
+          "time": "19:10",
+          "competition": "Miehet 65-vuotiaat",
+          "venue": "Honkahalli Pihlajalinna, Espoo",
+          "teamA": "Kelohalot 65",
+          "scoreA": 44,
+          "scoreB": 56,
+          "teamB": "WaPa",
+          "attendance": 4
+        }
+      ],
+      "upcoming": [],
+      "match_ids": [
+        "1020333",
+        "1020330",
+        "1020328"
+      ],
+      "boxscores": {
+        "1020333": {
+          "Heinonen Olli Heikki": {
+            "pts": 2,
+            "fouls": 2,
+            "starting": true
+          },
+          "Mustonen Eero": {
+            "pts": 7,
+            "fouls": 1,
+            "starting": true
+          },
+          "Vanjoki Anssi": {
+            "pts": 10,
+            "fouls": 3,
+            "starting": true
+          },
+          "Herrala Juhani": {
+            "pts": 6,
+            "fouls": 1,
+            "starting": true
+          },
+          "Seppänen Harri": {
+            "pts": 8,
+            "fouls": 4,
+            "starting": true
+          },
+          "Tykkyläinen Pekka": {
+            "pts": 2,
+            "fouls": 2,
+            "starting": false
+          }
+        },
+        "1020330": {
+          "Heinonen Olli Heikki": {
+            "pts": 0,
+            "fouls": 3,
+            "starting": false
+          },
+          "Kallio Jukka": {
+            "pts": 2,
+            "fouls": 0,
+            "starting": false
+          },
+          "Mustonen Eero": {
+            "pts": 2,
+            "fouls": 1,
+            "starting": false
+          },
+          "Rautila Mika": {
+            "pts": 3,
+            "fouls": 2,
+            "starting": true
+          },
+          "Luhtanen Vesa Pekka": {
+            "pts": 6,
+            "fouls": 1,
+            "starting": true
+          },
+          "Herrala Juhani": {
+            "pts": 8,
+            "fouls": 1,
+            "starting": true
+          },
+          "Kostama Jari Aarno": {
+            "pts": 0,
+            "fouls": 0,
+            "starting": true
+          },
+          "Seppänen Harri": {
+            "pts": 10,
+            "fouls": 1,
+            "starting": true
+          },
+          "Tykkyläinen Pekka": {
+            "pts": 0,
+            "fouls": 0,
+            "starting": false
+          }
+        },
+        "1020328": {
+          "Heinonen Olli Heikki": {
+            "pts": 1,
+            "fouls": 2,
+            "starting": true
+          },
+          "Kallio Jukka": {
+            "pts": 0,
+            "fouls": 0,
+            "starting": false
+          },
+          "Mustonen Eero": {
+            "pts": 4,
+            "fouls": 0,
+            "starting": false
+          },
+          "Rautila Mika": {
+            "pts": 0,
+            "fouls": 1,
+            "starting": true
+          },
+          "Luhtanen Vesa Pekka": {
+            "pts": 12,
+            "fouls": 0,
+            "starting": true
+          },
+          "Herrala Juhani": {
+            "pts": 7,
+            "fouls": 0,
+            "starting": false
+          },
+          "Kostama Jari Aarno": {
+            "pts": 0,
+            "fouls": 1,
+            "starting": true
+          },
+          "Kaario Kari": {
+            "pts": 20,
+            "fouls": 0,
+            "starting": true
           }
         }
       }
