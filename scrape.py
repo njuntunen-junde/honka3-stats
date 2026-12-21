@@ -25,11 +25,19 @@ OUT = Path(__file__).parent / "data.json"
 # Every team this site builds. Same club & season for both; add more teams
 # here (id + title, as they appear in tulospalvelu.basket.fi's own URLs) to
 # cover additional squads.
+#
+# "display" overrides what the page shows a person (tab label, header,
+# "us" side of each game row, slug) while "title" stays the exact string
+# tulospalvelu.basket.fi itself uses for the team (needed for matching
+# against raw scraped game text). Used both when the site's own name
+# would be confusing (the "Honka"/"Kelohalot-75" case below) and just to
+# keep every tab's naming consistent (dash before the number).
 TEAMS = [
-    {"id": "815", "title": "Honka 3"},
+    {"id": "815", "title": "Honka 3", "display": "Honka-3"},
+    {"id": "4739251", "title": "Kelohalot-35"},
     {"id": "4739249", "title": "Kelohalot-50"},
-    {"id": "5751364", "title": "Kelohalot 65"},
-    {"id": "5754251", "title": "Kelohalot70"},
+    {"id": "5751364", "title": "Kelohalot 65", "display": "Kelohalot-65"},
+    {"id": "5754251", "title": "Kelohalot70", "display": "Kelohalot-70"},
     # tulospalvelu.basket.fi's own name for this team is just "Honka" (not
     # "Kelohalot-75" or similar) - "title" has to be that exact string since
     # it's what the site's own game listings use to say who's playing, but
