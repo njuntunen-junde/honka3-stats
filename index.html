@@ -6,10 +6,10 @@
 <title>SISÄINEN KÄYTTÖ SALLITTU – Honka-3 · Kelohalot-35 · Kelohalot-50 · Kelohalot-65 · Kelohalot-70 · Kelohalot-75 – kausiyhteenveto</title>
 <style>
   :root{
-    --bg:#0a0e1a;
-    --bg-grad: radial-gradient(1200px 600px at 10% -10%, rgba(59,130,246,.18), transparent 60%),
-               radial-gradient(1000px 500px at 110% 10%, rgba(168,85,247,.12), transparent 55%),
-               #0a0e1a;
+    --bg:#336666;
+    --bg-grad: radial-gradient(1200px 600px at 10% -10%, rgba(59,130,246,.16), transparent 60%),
+               radial-gradient(1000px 500px at 110% 10%, rgba(168,85,247,.1), transparent 55%),
+               linear-gradient(160deg, #142626 0%, #1f3d3d 32%, #336666 68%, #152828 100%);
     --card:#121829;
     --card-border: rgba(255,255,255,.06);
     --win:#22c55e;
@@ -144,6 +144,16 @@
   .upcoming-item .opp{flex:1;font-size:14px;}
   .upcoming-item .venue{font-size:12px;color:var(--muted);text-align:right;max-width:180px;}
   .postponed{color:var(--loss);font-size:12px;font-weight:700;}
+  .next-game-card{
+    background:linear-gradient(135deg, rgba(34,197,94,.14), rgba(59,130,246,.1));
+    border-color:rgba(34,197,94,.3);
+  }
+  .next-game{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .next-game-when{min-width:120px;}
+  .next-game-date{font-weight:800;font-size:18px;}
+  .next-game-time{font-size:13px;color:var(--muted);margin-top:2px;}
+  .next-game-opp{flex:1;min-width:160px;font-size:17px;font-weight:700;}
+  .next-game-venue{font-size:13px;color:var(--muted);text-align:right;max-width:220px;}
   footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px;}
   @media (max-width:480px){
     .loc{display:none;}
@@ -177,6 +187,18 @@
     </div>
     <div class="streak" title="5 viimeisintä ottelua, vanhin vasemmalla"><span class="W">V</span><span class="L">H</span><span class="L">H</span><span class="W">V</span><span class="W">V</span></div>
   </header>
+
+  <div class="card next-game-card">
+    <h2>Seuraava peli</h2>
+    <div class="next-game">
+      <div class="next-game-when">
+        <div class="next-game-date">La 12.9.</div>
+        <div class="next-game-time">14:30</div>
+      </div>
+      <div class="next-game-opp">BC Hukat – <span class="honka">Honka-3</span> <span class="postponed">(Ottelu siirtyy)</span></div>
+      <div class="next-game-venue">Kartanonkosken koulu, Vantaa</div>
+    </div>
+  </div>
 
   <div class="split-row">
     <div class="card">
@@ -447,6 +469,11 @@
     <div class="streak" title="5 viimeisintä ottelua, vanhin vasemmalla"></div>
   </header>
 
+  <div class="card next-game-card">
+    <h2>Seuraava peli</h2>
+    <p style="color:var(--muted);">Ei tulevia otteluita tiedossa.</p>
+  </div>
+
   <div class="split-row">
     <div class="card">
       <h2>Kotiottelut</h2>
@@ -505,6 +532,11 @@
     </div>
     <div class="streak" title="5 viimeisintä ottelua, vanhin vasemmalla"><span class="L">H</span><span class="L">H</span><span class="W">V</span><span class="L">H</span><span class="L">H</span></div>
   </header>
+
+  <div class="card next-game-card">
+    <h2>Seuraava peli</h2>
+    <p style="color:var(--muted);">Ei tulevia otteluita tiedossa.</p>
+  </div>
 
   <div class="split-row">
     <div class="card">
@@ -767,6 +799,11 @@
     <div class="streak" title="5 viimeisintä ottelua, vanhin vasemmalla"><span class="L">H</span><span class="L">H</span><span class="L">H</span></div>
   </header>
 
+  <div class="card next-game-card">
+    <h2>Seuraava peli</h2>
+    <p style="color:var(--muted);">Ei tulevia otteluita tiedossa.</p>
+  </div>
+
   <div class="split-row">
     <div class="card">
       <h2>Kotiottelut</h2>
@@ -955,6 +992,11 @@
     <div class="streak" title="5 viimeisintä ottelua, vanhin vasemmalla"></div>
   </header>
 
+  <div class="card next-game-card">
+    <h2>Seuraava peli</h2>
+    <p style="color:var(--muted);">Ei tulevia otteluita tiedossa.</p>
+  </div>
+
   <div class="split-row">
     <div class="card">
       <h2>Kotiottelut</h2>
@@ -1013,6 +1055,11 @@
     </div>
     <div class="streak" title="5 viimeisintä ottelua, vanhin vasemmalla"><span class="W">V</span></div>
   </header>
+
+  <div class="card next-game-card">
+    <h2>Seuraava peli</h2>
+    <p style="color:var(--muted);">Ei tulevia otteluita tiedossa.</p>
+  </div>
 
   <div class="split-row">
     <div class="card">

@@ -245,6 +245,25 @@ def build_team(team):
         '    <p style="color:var(--muted);">Ei tulevia otteluita tiedossa.</p>'
     )
 
+    # next game (featured box right under the header)
+    if upcoming:
+        nxt = upcoming[0]
+        if is_this_team(nxt["teamA"]):
+            next_opp_html = f'<span class="honka">{esc(display_name)}</span> – {esc(nxt["teamB"])}'
+        else:
+            next_opp_html = f'{esc(nxt["teamA"])} – <span class="honka">{esc(display_name)}</span>'
+        next_note = f' <span class="postponed">({esc(nxt["notes"][0])})</span>' if nxt.get("notes") else ""
+        next_game_card = f'''    <div class="next-game">
+      <div class="next-game-when">
+        <div class="next-game-date">{nxt["weekday"].capitalize()} {esc(nxt["date"])}</div>
+        <div class="next-game-time">{esc(nxt.get("time") or "")}</div>
+      </div>
+      <div class="next-game-opp">{next_opp_html}{next_note}</div>
+      <div class="next-game-venue">{esc(nxt.get("venue") or "")}</div>
+    </div>'''
+    else:
+        next_game_card = '    <p style="color:var(--muted);">Ei tulevia otteluita tiedossa.</p>'
+
     return PANEL_TEMPLATE.format(
         slug=slug,
         team=esc(display_name),
@@ -257,6 +276,7 @@ def build_team(team):
         games_card=games_card,
         player_rows_html="\n".join(player_rows_html),
         upcoming_card=upcoming_card,
+        next_game_card=next_game_card,
         streak_html=streak_html,
     )
 
@@ -296,6 +316,11 @@ PANEL_TEMPLATE = """  <header>
     </div>
     <div class="streak" title="5 viimeisintä ottelua, vanhin vasemmalla">{streak_html}</div>
   </header>
+
+  <div class="card next-game-card">
+    <h2>Seuraava peli</h2>
+{next_game_card}
+  </div>
 
   <div class="split-row">
     <div class="card">
@@ -351,10 +376,10 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
 <title>SISÄINEN KÄYTTÖ SALLITTU – {page_title} – kausiyhteenveto</title>
 <style>
   :root{{
-    --bg:#0a0e1a;
-    --bg-grad: radial-gradient(1200px 600px at 10% -10%, rgba(59,130,246,.18), transparent 60%),
-               radial-gradient(1000px 500px at 110% 10%, rgba(168,85,247,.12), transparent 55%),
-               #0a0e1a;
+    --bg:#336666;
+    --bg-grad: radial-gradient(1200px 600px at 10% -10%, rgba(59,130,246,.16), transparent 60%),
+               radial-gradient(1000px 500px at 110% 10%, rgba(168,85,247,.1), transparent 55%),
+               linear-gradient(160deg, #142626 0%, #1f3d3d 32%, #336666 68%, #152828 100%);
     --card:#121829;
     --card-border: rgba(255,255,255,.06);
     --win:#22c55e;
@@ -489,6 +514,16 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
   .upcoming-item .opp{{flex:1;font-size:14px;}}
   .upcoming-item .venue{{font-size:12px;color:var(--muted);text-align:right;max-width:180px;}}
   .postponed{{color:var(--loss);font-size:12px;font-weight:700;}}
+  .next-game-card{{
+    background:linear-gradient(135deg, rgba(34,197,94,.14), rgba(59,130,246,.1));
+    border-color:rgba(34,197,94,.3);
+  }}
+  .next-game{{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}}
+  .next-game-when{{min-width:120px;}}
+  .next-game-date{{font-weight:800;font-size:18px;}}
+  .next-game-time{{font-size:13px;color:var(--muted);margin-top:2px;}}
+  .next-game-opp{{flex:1;min-width:160px;font-size:17px;font-weight:700;}}
+  .next-game-venue{{font-size:13px;color:var(--muted);text-align:right;max-width:220px;}}
   footer{{text-align:center;color:var(--muted);font-size:12px;margin-top:20px;}}
   @media (max-width:480px){{
     .loc{{display:none;}}
