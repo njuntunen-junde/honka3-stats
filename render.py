@@ -302,6 +302,7 @@ def build_overview(teams):
         team_name = team["title"]
         display_name = team.get("display") or team_name
         subtitle = team.get("subtitle") or ""
+        slug = slugify(display_name)  # must match the slug build() gives this team's own tab
 
         nxt = pick_next_game(team.get("upcoming"))
         if nxt:
@@ -358,6 +359,7 @@ def build_overview(teams):
     <div class="ov-head">
       <h3>{esc(display_name)}</h3>
       <div class="ov-subtitle">{esc(subtitle)}</div>
+      <button class="tilastot-btn" data-target="{slug}">Tilastot</button>
     </div>
 {next_html}
 {table_html}
@@ -622,9 +624,20 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
   .next-game-time{{font-size:13px;color:var(--muted);margin-top:2px;}}
   .next-game-opp{{flex:1;min-width:160px;font-size:17px;font-weight:700;}}
   .next-game-venue{{font-size:13px;color:var(--muted);text-align:right;max-width:220px;}}
-  .ov-head{{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px;}}
+  .ov-head{{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}}
   .ov-head h3{{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;}}
-  .ov-head .ov-subtitle{{font-size:12px;color:var(--muted);}}
+  .ov-head .ov-subtitle{{font-size:12px;color:var(--muted);flex:1;}}
+  .tilastot-btn{{
+    font:inherit;cursor:pointer;border:none;border-radius:999px;
+    padding:8px 18px;font-size:12px;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;color:#fff;
+    background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6);
+    background-size:160% 160%;background-position:0% 50%;
+    box-shadow:0 4px 14px -4px rgba(236,72,153,.55);
+    transition:transform .12s,box-shadow .15s,background-position .3s;
+  }}
+  .tilastot-btn:hover{{transform:translateY(-1px);box-shadow:0 6px 18px -4px rgba(236,72,153,.7);background-position:100% 50%;}}
+  .tilastot-btn:active{{transform:translateY(0);}}
   .ov-next{{
     display:flex;align-items:center;gap:14px;flex-wrap:wrap;
     background:linear-gradient(135deg, rgba(34,197,94,.14), rgba(59,130,246,.1));
@@ -680,11 +693,21 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.team-tab'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.team-panel'));
 
+  function goToTab(target){{
+    tabs.forEach(function(t){{ t.classList.toggle('active', t.getAttribute('data-team') === target); }});
+    panels.forEach(function(p){{ p.style.display = (p.getAttribute('data-team') === target) ? 'block' : 'none'; }});
+    window.scrollTo({{top: 0, behavior: 'smooth'}});
+  }}
+
   tabs.forEach(function(tab){{
     tab.addEventListener('click', function(){{
-      var target = tab.getAttribute('data-team');
-      tabs.forEach(function(t){{ t.classList.toggle('active', t === tab); }});
-      panels.forEach(function(p){{ p.style.display = (p.getAttribute('data-team') === target) ? 'block' : 'none'; }});
+      goToTab(tab.getAttribute('data-team'));
+    }});
+  }});
+
+  Array.prototype.slice.call(document.querySelectorAll('.tilastot-btn')).forEach(function(btn){{
+    btn.addEventListener('click', function(){{
+      goToTab(btn.getAttribute('data-target'));
     }});
   }});
 
