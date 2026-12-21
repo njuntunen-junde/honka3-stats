@@ -347,7 +347,8 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
 <html lang="fi">
 <head>
 <meta charset="UTF-8">
-<title>{page_title} – kausiyhteenveto</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>SISÄINEN KÄYTTÖ SALLITTU – {page_title} – kausiyhteenveto</title>
 <style>
   :root{{
     --bg:#0a0e1a;
@@ -372,14 +373,33 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
     min-height:100%;
   }}
   .wrap{{max-width:900px;margin:0 auto;}}
-  .team-tabs{{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}}
-  .team-tab{{
-    font:inherit;cursor:pointer;color:var(--muted);background:var(--card);
-    border:1px solid var(--card-border);border-radius:10px;padding:10px 18px;
-    font-weight:700;font-size:14px;transition:color .15s,border-color .15s;
+  .internal-banner{{
+    background:linear-gradient(135deg, rgba(244,63,94,.22), rgba(249,115,22,.16));
+    border:1px solid rgba(244,63,94,.45);
+    color:#ffd9df;
+    border-radius:10px;
+    padding:9px 16px;
+    margin-bottom:16px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    text-align:center;
   }}
-  .team-tab:hover{{color:var(--text);}}
-  .team-tab.active{{color:#cdd7ff;border-color:rgba(205,215,255,.4);background:linear-gradient(135deg, rgba(59,130,246,.18), rgba(139,92,246,.14));}}
+  .team-tabs{{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}}
+  .team-tab{{
+    font:inherit;cursor:pointer;color:var(--text);background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:11px 20px;
+    font-weight:800;font-size:14px;letter-spacing:.01em;
+    transition:color .15s,border-color .15s,background .15s,transform .1s,box-shadow .15s;
+    box-shadow:0 2px 8px -4px rgba(0,0,0,.6);
+  }}
+  .team-tab:hover{{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08);transform:translateY(-1px);}}
+  .team-tab.active{{
+    color:#fff;border-color:rgba(205,215,255,.7);
+    background:linear-gradient(135deg, rgba(59,130,246,.55), rgba(139,92,246,.45));
+    box-shadow:0 4px 16px -4px rgba(99,102,241,.6);
+  }}
   header{{
     position:relative; overflow:hidden;
     background:linear-gradient(135deg, rgba(59,130,246,.18), rgba(139,92,246,.14));
@@ -479,6 +499,8 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
 </head>
 <body>
 <div class="wrap">
+
+  <div class="internal-banner">Sisäinen käyttö sallittu – ei julkinen</div>
 
   <div class="team-tabs">
     {tabs_nav}
