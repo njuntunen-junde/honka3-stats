@@ -36,7 +36,8 @@ def canon_name(raw, known_names):
 
 
 def build_team(team):
-    team_name = team["title"]
+    team_name = team["title"]  # the site's own name - only for matching raw game data
+    display_name = team.get("display") or team_name  # what people see
 
     def is_this_team(name):
         return name == team_name
@@ -117,9 +118,9 @@ def build_team(team):
         badge_cls = "W" if won else "L"
         badge_letter = "V" if won else "H"
         if is_this_team(g["teamA"]):
-            teams_html = f'<span class="honka">{esc(team_name)}</span> – {esc(g["teamB"])}'
+            teams_html = f'<span class="honka">{esc(display_name)}</span> – {esc(g["teamB"])}'
         else:
-            teams_html = f'{esc(g["teamA"])} – <span class="honka">{esc(team_name)}</span>'
+            teams_html = f'{esc(g["teamA"])} – <span class="honka">{esc(display_name)}</span>'
         score_html = f'{g["scoreA"]}–{g["scoreB"]}'
 
         if roster and any(v.get("pts") for v in roster.values()):
@@ -211,9 +212,9 @@ def build_team(team):
     upcoming_html = []
     for u in upcoming:
         if is_this_team(u["teamA"]):
-            opp_html = f'<span class="honka">{esc(team_name)}</span> – {esc(u["teamB"])}'
+            opp_html = f'<span class="honka">{esc(display_name)}</span> – {esc(u["teamB"])}'
         else:
-            opp_html = f'{esc(u["teamA"])} – <span class="honka">{esc(team_name)}</span>'
+            opp_html = f'{esc(u["teamA"])} – <span class="honka">{esc(display_name)}</span>'
         note = f' <span class="postponed">({esc(u["notes"][0])})</span>' if u.get("notes") else ""
         upcoming_html.append(f'''    <div class="upcoming-item">
       <div class="when"><div class="d">{u["weekday"].capitalize()} {esc(u["date"])}</div><div class="t">{esc(u.get("time") or "")}</div></div>
@@ -232,7 +233,7 @@ def build_team(team):
         for g in last5
     )
 
-    slug = slugify(team_name)
+    slug = slugify(display_name)
     games_card = (
         f'    <h2>Pelatut ottelut ({len(played)})</h2>\n' + "\n\n".join(game_blocks)
         if game_blocks else
@@ -246,7 +247,7 @@ def build_team(team):
 
     return PANEL_TEMPLATE.format(
         slug=slug,
-        team=esc(team_name),
+        team=esc(display_name),
         subtitle=esc(team.get("subtitle") or ""),
         season=DATA["season"],
         record=record,
@@ -265,13 +266,14 @@ def build():
     panels = []
     tabs_nav = []
     for i, team in enumerate(teams):
-        slug = slugify(team["title"])
+        display_name = team.get("display") or team["title"]
+        slug = slugify(display_name)
         active = " active" if i == 0 else ""
-        display = "block" if i == 0 else "none"
-        tabs_nav.append(f'<button class="team-tab{active}" data-team="{slug}">{esc(team["title"])}</button>')
-        panels.append(f'<div class="team-panel" data-team="{slug}" style="display:{display}">\n{build_team(team)}\n</div>')
+        display_style = "block" if i == 0 else "none"
+        tabs_nav.append(f'<button class="team-tab{active}" data-team="{slug}">{esc(display_name)}</button>')
+        panels.append(f'<div class="team-panel" data-team="{slug}" style="display:{display_style}">\n{build_team(team)}\n</div>')
 
-    team_names = " · ".join(t["title"] for t in teams)
+    team_names = " · ".join((t.get("display") or t["title"]) for t in teams)
     html = SHELL_TEMPLATE.format(
         page_title=esc(team_names),
         tabs_nav="\n    ".join(tabs_nav),

@@ -29,6 +29,13 @@ TEAMS = [
     {"id": "815", "title": "Honka 3"},
     {"id": "4739249", "title": "Kelohalot-50"},
     {"id": "5751364", "title": "Kelohalot 65"},
+    {"id": "5754251", "title": "Kelohalot70"},
+    # tulospalvelu.basket.fi's own name for this team is just "Honka" (not
+    # "Kelohalot-75" or similar) - "title" has to be that exact string since
+    # it's what the site's own game listings use to say who's playing, but
+    # "display" lets the page show it as the requested "Kelohalot-75"
+    # instead, so it isn't confused with the separate "Honka 3" team above.
+    {"id": "5754379", "title": "Honka", "display": "Kelohalot-75"},
 ]
 
 WEEKDAY_DATE_RE = re.compile(r"^(ma|ti|ke|to|pe|la|su)\s+(\d{1,2}\.\d{1,2}\.)$")
@@ -298,9 +305,15 @@ def collect_match_ids(page, path, title):
     return ids
 
 
-def scrape_team(page, team_id, team_title):
+def scrape_team(page, team_id, team_title, display=None):
     """Scrapes everything render.py needs for one team and returns it as a
-    dict (everything except generated_at/season, which are season-wide)."""
+    dict (everything except generated_at/season, which are season-wide).
+    team_title must be the exact string tulospalvelu.basket.fi itself uses
+    for this team (its game listings, lineup tables, etc. all use it), so
+    scraping and matching stay correct. display is an optional override for
+    what the page shows people - the tab label, header, and "us" side of
+    each game row - for a team whose site name would otherwise be
+    confusing (e.g. ambiguous with another team already on this page)."""
     print(f"[{team_title}] Fetching player season totals…", file=sys.stderr)
     players_url = f"{BASE}/team/{team_id}/players?title={quote_plus(team_title)}&club_id={CLUB_ID}&season={SEASON}"
     season_totals = scrape_players_dom(page, players_url)
@@ -348,6 +361,7 @@ def scrape_team(page, team_id, team_title):
 
     return {
         "title": team_title,
+        "display": display or team_title,
         "subtitle": subtitle,
         "season_totals": season_totals,
         "played": played,
@@ -364,7 +378,7 @@ def main():
 
         teams_out = []
         for team in TEAMS:
-            teams_out.append(scrape_team(page, team["id"], team["title"]))
+            teams_out.append(scrape_team(page, team["id"], team["title"], team.get("display")))
 
         browser.close()
 
