@@ -23,6 +23,15 @@ def slugify(s):
     return s.strip("-") or "team"
 
 
+def pick_next_game(upcoming):
+    """Returns the first upcoming game that doesn't carry a note (e.g.
+    "Ottelu siirtyy" - postponed, no confirmed new date), or None. Used so
+    a stale postponed game that's still sitting first in the fixture list
+    never gets shown as "next"."""
+    candidates = [u for u in (upcoming or []) if not u.get("notes")]
+    return candidates[0] if candidates else None
+
+
 def canon_name(raw, known_names):
     """Lineup/boxscore pages sometimes show a fuller name (middle name
     included, e.g. 'Pitkänen Lauri Tapani') than the season players list
@@ -249,9 +258,8 @@ def build_team(team):
     # note (e.g. "Ottelu siirtyy" - postponed, no confirmed new date) so
     # this shows the actual next game to be played, not a stale postponed
     # one that's merely still sitting first in the fixture list.
-    next_candidates = [u for u in upcoming if not u.get("notes")]
-    if next_candidates:
-        nxt = next_candidates[0]
+    nxt = pick_next_game(upcoming)
+    if nxt:
         if is_this_team(nxt["teamA"]):
             next_opp_html = f'<span class="honka">{esc(display_name)}</span> – {esc(nxt["teamB"])}'
         else:
@@ -285,17 +293,103 @@ def build_team(team):
     )
 
 
+def build_overview(teams):
+    """One compact block per team: its division's full standings table
+    (every team in that league, own row highlighted) plus this team's own
+    next game. Feeds the "KAIKKI" summary tab."""
+    blocks = []
+    for team in teams:
+        team_name = team["title"]
+        display_name = team.get("display") or team_name
+        subtitle = team.get("subtitle") or ""
+
+        nxt = pick_next_game(team.get("upcoming"))
+        if nxt:
+            if nxt["teamA"] == team_name:
+                opp_html = f'{esc(nxt["teamB"])} <span class="loc-tag">(koti)</span>'
+            else:
+                opp_html = f'{esc(nxt["teamA"])} <span class="loc-tag">(vieras)</span>'
+            when = f'{nxt["weekday"].capitalize()} {esc(nxt["date"])}'
+            if nxt.get("time"):
+                when += f' klo {esc(nxt["time"])}'
+            next_html = f'''    <div class="ov-next">
+      <span class="lbl">Seuraava</span>
+      <span class="opp">{opp_html}</span>
+      <span class="when">{when}</span>
+      <span class="venue">{esc(nxt.get("venue") or "")}</span>
+    </div>'''
+        else:
+            next_html = ('    <div class="ov-next" style="opacity:.7;">'
+                         '<span class="lbl">Seuraava</span><span>Ei tulevia otteluita tiedossa.</span></div>')
+
+        standings = team.get("standings") or []
+        rows_html = []
+        for r in standings:
+            own = r.get("team") == team_name
+            last5_html = "".join(
+                f'<span class="{"W" if ch == "V" else "L"}">{esc(ch)}</span>'
+                for ch in (r.get("last5") or "")
+            )
+            rows_html.append(
+                f'        <tr{" class=\"own-row\"" if own else ""}>'
+                f'<td>{esc(r.get("rank") or "")}</td>'
+                f'<td>{esc(r.get("team") or "")}</td>'
+                f'<td class="num">{esc(r.get("played") or "")}</td>'
+                f'<td class="num">{esc(r.get("wins") or "")}</td>'
+                f'<td class="num">{esc(r.get("losses") or "")}</td>'
+                f'<td class="num">{esc(r.get("scores") or "")}</td>'
+                f'<td class="num">{esc(r.get("points") or "")}</td>'
+                f'<td><div class="mini5">{last5_html}</div></td>'
+                f'</tr>'
+            )
+        if rows_html:
+            table_html = f'''    <table class="standings-table">
+      <thead>
+        <tr><th>#</th><th>Joukkue</th><th>O</th><th>V</th><th>T</th><th>Pisteet</th><th>P</th><th>5 viim</th></tr>
+      </thead>
+      <tbody>
+{chr(10).join(rows_html)}
+      </tbody>
+    </table>'''
+        else:
+            table_html = '    <p style="color:var(--muted);">Sarjataulukkoa ei saatavilla.</p>'
+
+        blocks.append(f'''  <div class="card ov-block">
+    <div class="ov-head">
+      <h3>{esc(display_name)}</h3>
+      <div class="ov-subtitle">{esc(subtitle)}</div>
+    </div>
+{next_html}
+{table_html}
+  </div>''')
+    return "\n\n".join(blocks)
+
+
+def build_overview_panel(teams, season):
+    return f'''  <header>
+    <h1>Kaikki sarjat</h1>
+    <p>Yhteenveto jokaisesta sarjasta · Kausi {season}</p>
+  </header>
+
+{build_overview(teams)}'''
+
+
 def build():
     teams = DATA["teams"]
     panels = []
     tabs_nav = []
-    for i, team in enumerate(teams):
+
+    tabs_nav.append('<button class="team-tab active" data-team="kaikki">KAIKKI</button>')
+    panels.append(
+        f'<div class="team-panel" data-team="kaikki" style="display:block">\n'
+        f'{build_overview_panel(teams, DATA["season"])}\n</div>'
+    )
+
+    for team in teams:
         display_name = team.get("display") or team["title"]
         slug = slugify(display_name)
-        active = " active" if i == 0 else ""
-        display_style = "block" if i == 0 else "none"
-        tabs_nav.append(f'<button class="team-tab{active}" data-team="{slug}">{esc(display_name)}</button>')
-        panels.append(f'<div class="team-panel" data-team="{slug}" style="display:{display_style}">\n{build_team(team)}\n</div>')
+        tabs_nav.append(f'<button class="team-tab" data-team="{slug}">{esc(display_name)}</button>')
+        panels.append(f'<div class="team-panel" data-team="{slug}" style="display:none">\n{build_team(team)}\n</div>')
 
     team_names = " · ".join((t.get("display") or t["title"]) for t in teams)
     html = SHELL_TEMPLATE.format(
@@ -528,6 +622,37 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
   .next-game-time{{font-size:13px;color:var(--muted);margin-top:2px;}}
   .next-game-opp{{flex:1;min-width:160px;font-size:17px;font-weight:700;}}
   .next-game-venue{{font-size:13px;color:var(--muted);text-align:right;max-width:220px;}}
+  .ov-head{{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px;}}
+  .ov-head h3{{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;}}
+  .ov-head .ov-subtitle{{font-size:12px;color:var(--muted);}}
+  .ov-next{{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:linear-gradient(135deg, rgba(34,197,94,.14), rgba(59,130,246,.1));
+    border:1px solid rgba(34,197,94,.3);border-radius:12px;
+    padding:11px 16px;margin-bottom:14px;font-size:13px;
+  }}
+  .ov-next .lbl{{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;}}
+  .ov-next .opp{{font-weight:700;}}
+  .ov-next .venue{{color:var(--muted);margin-left:auto;}}
+  .loc-tag{{color:var(--muted);font-weight:400;font-size:12px;}}
+  table.standings-table{{width:100%;border-collapse:collapse;font-size:13px;}}
+  table.standings-table th{{
+    text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--border);font-weight:700;
+  }}
+  table.standings-table td{{padding:6px 8px;border-bottom:1px solid var(--border);}}
+  table.standings-table tr:last-child td{{border-bottom:none;}}
+  table.standings-table td.num{{text-align:right;}}
+  table.standings-table tr.own-row{{background:rgba(59,130,246,.14);}}
+  table.standings-table tr.own-row td{{font-weight:800;color:#cdd7ff;}}
+  .mini5{{display:flex;gap:3px;}}
+  .mini5 span{{
+    width:16px;height:16px;border-radius:4px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;font-weight:800;color:white;
+  }}
+  .mini5 span.W{{background:linear-gradient(135deg,#22c55e,#16a34a);}}
+  .mini5 span.L{{background:linear-gradient(135deg,#f43f5e,#be123c);}}
   footer{{text-align:center;color:var(--muted);font-size:12px;margin-top:20px;}}
   @media (max-width:480px){{
     .loc{{display:none;}}

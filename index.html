@@ -154,6 +154,37 @@
   .next-game-time{font-size:13px;color:var(--muted);margin-top:2px;}
   .next-game-opp{flex:1;min-width:160px;font-size:17px;font-weight:700;}
   .next-game-venue{font-size:13px;color:var(--muted);text-align:right;max-width:220px;}
+  .ov-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+  .ov-head h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;}
+  .ov-head .ov-subtitle{font-size:12px;color:var(--muted);}
+  .ov-next{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:linear-gradient(135deg, rgba(34,197,94,.14), rgba(59,130,246,.1));
+    border:1px solid rgba(34,197,94,.3);border-radius:12px;
+    padding:11px 16px;margin-bottom:14px;font-size:13px;
+  }
+  .ov-next .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;}
+  .ov-next .opp{font-weight:700;}
+  .ov-next .venue{color:var(--muted);margin-left:auto;}
+  .loc-tag{color:var(--muted);font-weight:400;font-size:12px;}
+  table.standings-table{width:100%;border-collapse:collapse;font-size:13px;}
+  table.standings-table th{
+    text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--border);font-weight:700;
+  }
+  table.standings-table td{padding:6px 8px;border-bottom:1px solid var(--border);}
+  table.standings-table tr:last-child td{border-bottom:none;}
+  table.standings-table td.num{text-align:right;}
+  table.standings-table tr.own-row{background:rgba(59,130,246,.14);}
+  table.standings-table tr.own-row td{font-weight:800;color:#cdd7ff;}
+  .mini5{display:flex;gap:3px;}
+  .mini5 span{
+    width:16px;height:16px;border-radius:4px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;font-weight:800;color:white;
+  }
+  .mini5 span.W{background:linear-gradient(135deg,#22c55e,#16a34a);}
+  .mini5 span.L{background:linear-gradient(135deg,#f43f5e,#be123c);}
   footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px;}
   @media (max-width:480px){
     .loc{display:none;}
@@ -168,7 +199,8 @@
   <div class="internal-banner">Sisäinen käyttö sallittu – ei julkinen</div>
 
   <div class="team-tabs">
-    <button class="team-tab active" data-team="honka-3">Honka-3</button>
+    <button class="team-tab active" data-team="kaikki">KAIKKI</button>
+    <button class="team-tab" data-team="honka-3">Honka-3</button>
     <button class="team-tab" data-team="kelohalot-35">Kelohalot-35</button>
     <button class="team-tab" data-team="kelohalot-50">Kelohalot-50</button>
     <button class="team-tab" data-team="kelohalot-65">Kelohalot-65</button>
@@ -176,7 +208,168 @@
     <button class="team-tab" data-team="kelohalot-75">Kelohalot-75</button>
   </div>
 
-  <div class="team-panel" data-team="honka-3" style="display:block">
+  <div class="team-panel" data-team="kaikki" style="display:block">
+  <header>
+    <h1>Kaikki sarjat</h1>
+    <p>Yhteenveto jokaisesta sarjasta · Kausi 2026-2027</p>
+  </header>
+
+  <div class="card ov-block">
+    <div class="ov-head">
+      <h3>Honka-3</h3>
+      <div class="ov-subtitle">Miesten III divisioona Eteläinen alue</div>
+    </div>
+    <div class="ov-next">
+      <span class="lbl">Seuraava</span>
+      <span class="opp">HypoII <span class="loc-tag">(vieras)</span></span>
+      <span class="when">To 21.1.27 klo 20:45</span>
+      <span class="venue">Martinhalli, Hyvinkää</span>
+    </div>
+    <table class="standings-table">
+      <thead>
+        <tr><th>#</th><th>Joukkue</th><th>O</th><th>V</th><th>T</th><th>Pisteet</th><th>P</th><th>5 viim</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>LePy</td><td class="num">11</td><td class="num">8</td><td class="num">3</td><td class="num">963–755</td><td class="num">16</td><td><div class="mini5"><span class="W">V</span><span class="W">V</span><span class="L">H</span><span class="L">H</span><span class="W">V</span></div></td></tr>
+        <tr><td>2</td><td>BC Hukat</td><td class="num">11</td><td class="num">8</td><td class="num">3</td><td class="num">941–810</td><td class="num">16</td><td><div class="mini5"><span class="W">V</span><span class="W">V</span><span class="W">V</span><span class="W">V</span><span class="W">V</span></div></td></tr>
+        <tr><td>3</td><td>HypoII</td><td class="num">11</td><td class="num">8</td><td class="num">3</td><td class="num">885–807</td><td class="num">16</td><td><div class="mini5"><span class="W">V</span><span class="W">V</span><span class="L">H</span><span class="W">V</span><span class="W">V</span></div></td></tr>
+        <tr class="own-row"><td>4</td><td>Honka 3</td><td class="num">11</td><td class="num">7</td><td class="num">4</td><td class="num">794–739</td><td class="num">14</td><td><div class="mini5"><span class="W">V</span><span class="L">H</span><span class="L">H</span><span class="W">V</span><span class="W">V</span></div></td></tr>
+        <tr><td>5</td><td>HNMKY Akatemia</td><td class="num">11</td><td class="num">7</td><td class="num">4</td><td class="num">969–901</td><td class="num">14</td><td><div class="mini5"><span class="W">V</span><span class="W">V</span><span class="L">H</span><span class="W">V</span><span class="L">H</span></div></td></tr>
+        <tr><td>6</td><td>Dynamo</td><td class="num">11</td><td class="num">7</td><td class="num">4</td><td class="num">812–813</td><td class="num">14</td><td><div class="mini5"><span class="L">H</span><span class="W">V</span><span class="W">V</span><span class="W">V</span><span class="L">H</span></div></td></tr>
+        <tr><td>7</td><td>Ming Dynasty</td><td class="num">11</td><td class="num">6</td><td class="num">5</td><td class="num">740–750</td><td class="num">12</td><td><div class="mini5"><span class="W">V</span><span class="L">H</span><span class="W">V</span><span class="W">V</span><span class="L">H</span></div></td></tr>
+        <tr><td>8</td><td>Seniors</td><td class="num">11</td><td class="num">4</td><td class="num">7</td><td class="num">800–787</td><td class="num">8</td><td><div class="mini5"><span class="L">H</span><span class="L">H</span><span class="L">H</span><span class="W">V</span><span class="W">V</span></div></td></tr>
+        <tr><td>9</td><td>Aalto Buckets</td><td class="num">11</td><td class="num">4</td><td class="num">7</td><td class="num">788–797</td><td class="num">8</td><td><div class="mini5"><span class="L">H</span><span class="L">H</span><span class="L">H</span><span class="L">H</span><span class="L">H</span></div></td></tr>
+        <tr><td>10</td><td>ToPoLa Top Gun</td><td class="num">11</td><td class="num">4</td><td class="num">7</td><td class="num">791–913</td><td class="num">8</td><td><div class="mini5"><span class="W">V</span><span class="W">V</span><span class="W">V</span><span class="L">H</span><span class="L">H</span></div></td></tr>
+        <tr><td>11</td><td>WB Legends</td><td class="num">11</td><td class="num">3</td><td class="num">8</td><td class="num">753–816</td><td class="num">6</td><td><div class="mini5"><span class="W">V</span><span class="L">H</span><span class="L">H</span><span class="W">V</span><span class="L">H</span></div></td></tr>
+        <tr><td>12</td><td>MuKi III</td><td class="num">11</td><td class="num">0</td><td class="num">11</td><td class="num">713–1061</td><td class="num">0</td><td><div class="mini5"><span class="L">H</span><span class="L">H</span><span class="L">H</span><span class="L">H</span><span class="L">H</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card ov-block">
+    <div class="ov-head">
+      <h3>Kelohalot-35</h3>
+      <div class="ov-subtitle">Miehet 35-vuotiaat</div>
+    </div>
+    <div class="ov-next">
+      <span class="lbl">Seuraava</span>
+      <span class="opp">BC Nokia/ BC Lepi <span class="loc-tag">(koti)</span></span>
+      <span class="when">Su 17.1.27 klo 19:10</span>
+      <span class="venue">Honkahalli Pihlajalinna, Espoo</span>
+    </div>
+    <table class="standings-table">
+      <thead>
+        <tr><th>#</th><th>Joukkue</th><th>O</th><th>V</th><th>T</th><th>Pisteet</th><th>P</th><th>5 viim</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Aalto-Basket</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0–0</td><td class="num">0</td><td><div class="mini5"></div></td></tr>
+        <tr><td>2</td><td>BC Nokia/ BC Lepi</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0–0</td><td class="num">0</td><td><div class="mini5"></div></td></tr>
+        <tr class="own-row"><td>3</td><td>Kelohalot-35</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0–0</td><td class="num">0</td><td><div class="mini5"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card ov-block">
+    <div class="ov-head">
+      <h3>Kelohalot-50</h3>
+      <div class="ov-subtitle">Miehet 50-vuotiaat Eteläinen alue</div>
+    </div>
+    <div class="ov-next">
+      <span class="lbl">Seuraava</span>
+      <span class="opp">VaMi50 <span class="loc-tag">(vieras)</span></span>
+      <span class="when">La 9.1.27 klo 17:00</span>
+      <span class="venue">Martinlaakson koulu, Vantaa</span>
+    </div>
+    <table class="standings-table">
+      <thead>
+        <tr><th>#</th><th>Joukkue</th><th>O</th><th>V</th><th>T</th><th>Pisteet</th><th>P</th><th>5 viim</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>KFUM50</td><td class="num">6</td><td class="num">6</td><td class="num">0</td><td class="num">459–348</td><td class="num">12</td><td><div class="mini5"><span class="W">V</span><span class="W">V</span><span class="W">V</span><span class="W">V</span><span class="W">V</span></div></td></tr>
+        <tr><td>2</td><td>Akilles</td><td class="num">6</td><td class="num">5</td><td class="num">1</td><td class="num">400–327</td><td class="num">10</td><td><div class="mini5"><span class="W">V</span><span class="L">H</span><span class="W">V</span><span class="W">V</span><span class="W">V</span></div></td></tr>
+        <tr><td>3</td><td>VaMi A50</td><td class="num">5</td><td class="num">3</td><td class="num">2</td><td class="num">308–278</td><td class="num">6</td><td><div class="mini5"><span class="L">H</span><span class="W">V</span><span class="W">V</span><span class="W">V</span><span class="L">H</span></div></td></tr>
+        <tr class="own-row"><td>4</td><td>Kelohalot-50</td><td class="num">6</td><td class="num">3</td><td class="num">3</td><td class="num">372–368</td><td class="num">6</td><td><div class="mini5"><span class="W">V</span><span class="L">H</span><span class="W">V</span><span class="L">H</span><span class="L">H</span></div></td></tr>
+        <tr><td>5</td><td>Fun50</td><td class="num">6</td><td class="num">2</td><td class="num">4</td><td class="num">380–428</td><td class="num">4</td><td><div class="mini5"><span class="L">H</span><span class="L">H</span><span class="L">H</span><span class="L">H</span><span class="W">V</span></div></td></tr>
+        <tr><td>6</td><td>Seniors Club</td><td class="num">5</td><td class="num">1</td><td class="num">4</td><td class="num">240–299</td><td class="num">2</td><td><div class="mini5"><span class="L">H</span><span class="L">H</span><span class="L">H</span><span class="W">V</span><span class="L">H</span></div></td></tr>
+        <tr><td>7</td><td>Ykköskori</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0–0</td><td class="num">0</td><td><div class="mini5"></div></td></tr>
+        <tr><td>8</td><td>RU50</td><td class="num">6</td><td class="num">0</td><td class="num">6</td><td class="num">267–378</td><td class="num">0</td><td><div class="mini5"><span class="L">H</span><span class="L">H</span><span class="L">H</span><span class="L">H</span><span class="L">H</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card ov-block">
+    <div class="ov-head">
+      <h3>Kelohalot-65</h3>
+      <div class="ov-subtitle">Miehet 65-vuotiaat</div>
+    </div>
+    <div class="ov-next">
+      <span class="lbl">Seuraava</span>
+      <span class="opp">Torpan Pojat <span class="loc-tag">(vieras)</span></span>
+      <span class="when">Ke 13.1.27 klo 19:45</span>
+      <span class="venue">Munkkiniemen Yhteiskoulu, Helsinki</span>
+    </div>
+    <table class="standings-table">
+      <thead>
+        <tr><th>#</th><th>Joukkue</th><th>O</th><th>V</th><th>T</th><th>Pisteet</th><th>P</th><th>5 viim</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Kisis</td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">205–151</td><td class="num">6</td><td><div class="mini5"><span class="L">H</span><span class="W">V</span><span class="W">V</span><span class="W">V</span></div></td></tr>
+        <tr><td>2</td><td>WaPa</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">99–81</td><td class="num">4</td><td><div class="mini5"><span class="W">V</span><span class="W">V</span></div></td></tr>
+        <tr><td>3</td><td>Torpan Pojat</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">75–93</td><td class="num">2</td><td><div class="mini5"><span class="L">H</span><span class="W">V</span></div></td></tr>
+        <tr><td>4</td><td>KFUM-65</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num">114–123</td><td class="num">2</td><td><div class="mini5"><span class="W">V</span><span class="L">H</span><span class="L">H</span></div></td></tr>
+        <tr class="own-row"><td>5</td><td>Kelohalot 65</td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">110–155</td><td class="num">0</td><td><div class="mini5"><span class="L">H</span><span class="L">H</span><span class="L">H</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card ov-block">
+    <div class="ov-head">
+      <h3>Kelohalot-70</h3>
+      <div class="ov-subtitle">Miehet 70-vuotiaat</div>
+    </div>
+    <div class="ov-next">
+      <span class="lbl">Seuraava</span>
+      <span class="opp">KFUM <span class="loc-tag">(vieras)</span></span>
+      <span class="when">Ma 18.1.27 klo 12:15</span>
+      <span class="venue">Pirkkolan palloiluhalli, Helsinki</span>
+    </div>
+    <table class="standings-table">
+      <thead>
+        <tr><th>#</th><th>Joukkue</th><th>O</th><th>V</th><th>T</th><th>Pisteet</th><th>P</th><th>5 viim</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Kisis</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">56–38</td><td class="num">2</td><td><div class="mini5"><span class="W">V</span></div></td></tr>
+        <tr class="own-row"><td>2</td><td>Kelohalot70</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0–0</td><td class="num">0</td><td><div class="mini5"></div></td></tr>
+        <tr><td>3</td><td>KFUM</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">38–56</td><td class="num">0</td><td><div class="mini5"><span class="L">H</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card ov-block">
+    <div class="ov-head">
+      <h3>Kelohalot-75</h3>
+      <div class="ov-subtitle">Miehet 75-vuotiaat</div>
+    </div>
+    <div class="ov-next">
+      <span class="lbl">Seuraava</span>
+      <span class="opp">Kisis <span class="loc-tag">(koti)</span></span>
+      <span class="when">Ma 11.1.27 klo 13:10</span>
+      <span class="venue">Tapiolan Liikuntahalli, Espoo</span>
+    </div>
+    <table class="standings-table">
+      <thead>
+        <tr><th>#</th><th>Joukkue</th><th>O</th><th>V</th><th>T</th><th>Pisteet</th><th>P</th><th>5 viim</th></tr>
+      </thead>
+      <tbody>
+        <tr class="own-row"><td>1</td><td>Honka</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">42–36</td><td class="num">2</td><td><div class="mini5"><span class="W">V</span></div></td></tr>
+        <tr><td>2</td><td>Kisis</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">38–32</td><td class="num">2</td><td><div class="mini5"><span class="W">V</span></div></td></tr>
+        <tr><td>3</td><td>TMP</td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">68–80</td><td class="num">0</td><td><div class="mini5"><span class="L">H</span><span class="L">H</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+  <div class="team-panel" data-team="honka-3" style="display:none">
   <header>
     <h1>Honka-3</h1>
     <p>Miesten III divisioona Eteläinen alue · Kausi 2026-2027</p>
