@@ -36,6 +36,7 @@ TEAMS = [
     {"id": "815", "title": "Honka 3", "display": "Honka-3"},
     {"id": "4739251", "title": "Kelohalot-35"},
     {"id": "4739249", "title": "Kelohalot-50"},
+    {"id": "1569", "title": "Kelohalot 55", "display": "Kelohalot-55"},
     {"id": "5751364", "title": "Kelohalot 65", "display": "Kelohalot-65"},
     {"id": "5754251", "title": "Kelohalot70", "display": "Kelohalot-70"},
     # tulospalvelu.basket.fi's own name for this team is just "Honka" (not
